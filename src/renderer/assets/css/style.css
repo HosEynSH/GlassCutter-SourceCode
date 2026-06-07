@@ -280,3 +280,9 @@ body::before {
     border-color: rgba(255, 255, 255, 0.3);
     transform: rotate(45deg);
 }
+
+#main-content {
+    flex: 1;
+    margin-top: 1.5rem;
+    width: 100%;
+}
