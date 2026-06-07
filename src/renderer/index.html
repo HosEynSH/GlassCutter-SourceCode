@@ -1,12 +1,147 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
-    <title>رابط کاربری FFmpeg</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlassCutter</title>
+    <link rel="stylesheet" href="assets/CSS/style.css">
 </head>
-<body style="background-color: #f4f4f9; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0;">
-    <h1 style="font-family: Tahoma, sans-serif; color: #333;">
-        برنامه با موفقیت اجرا شد 🚀
-    </h1>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <div class="orbs-container">
+        <div class="orb orb-indigo"></div>
+        <div class="orb orb-purple"></div>
+        <div class="orb orb-cyan"></div>
+    </div>
+
+    <div id="custom-cursor"></div>
+    <div id="custom-cursor-trail"></div>
+
+    <div class="app-container">
+        
+        <header id="main-header">
+            <div class="header-left">
+                <img src="assets/images/logo.svg" alt="GlassCutter Logo" class="app-logo">
+                <span class="app-title">GlassCutter</span>
+            </div>
+            
+            <nav class="header-center">
+                <ul class="nav-tabs">
+                    <li class="tab-item active" data-tab="video">
+                        <span class="tab-icon">🎬</span>
+                        <span class="tab-text">Video</span>
+                    </li>
+                    <li class="tab-item" data-tab="audio">
+                        <span class="tab-icon">🎵</span>
+                        <span class="tab-text">Audio</span>
+                    </li>
+                    <li class="tab-item" data-tab="image">
+                        <span class="tab-icon">🖼️</span>
+                        <span class="tab-text">Image</span>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="header-right">
+                <button class="btn-settings" title="Settings">⚙️</button>
+            </div>
+        </header>
+
+        <main id="main-content">
+        </main>
+
+    </div>
+
+    <script>
+        const cursor = document.getElementById('custom-cursor');
+        const trail = document.getElementById('custom-cursor-trail');
+        let mouseX = 0, mouseY = 0;
+        let trailX = 0, trailY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            cursor.style.left = mouseX + 'px';
+            cursor.style.top = mouseY + 'px';
+        });
+
+        setInterval(() => {
+            trailX += (mouseX - trailX) * 0.15;
+            trailY += (mouseY - trailY) * 0.15;
+            trail.style.left = trailX + 'px';
+            trail.style.top = trailY + 'px';
+        }, 16);
+
+        document.querySelectorAll('button, .tab-item, a').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(2.5)';
+                trail.style.transform = 'translate(-50%, -50%) scale(1.5)';
+                trail.style.borderColor = 'var(--purple-neon)';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+                trail.style.transform = 'translate(-50%, -50%) scale(1)';
+                trail.style.borderColor = 'rgba(123, 111, 255, 0.3)';
+            });
+        });
+
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let w, h, stars = [];
+
+        function resize() {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+        }
+
+        function Star() {
+            this.x = Math.random() * w;
+            this.y = Math.random() * h;
+            this.r = Math.random() * 1.2 + 0.1;
+            this.alpha = Math.random();
+            this.speed = Math.random() * 0.2 + 0.05;
+            this.twinkleSpeed = Math.random() * 0.02 + 0.005;
+            this.twinkleDir = 1;
+        }
+
+        function initStars() {
+            stars = [];
+            for (let i = 0; i < 150; i++) stars.push(new Star());
+        }
+
+        function drawStars() {
+            ctx.clearRect(0, 0, w, h);
+            stars.forEach(s => {
+                s.alpha += s.twinkleSpeed * s.twinkleDir;
+                if (s.alpha >= 1 || s.alpha <= 0.05) s.twinkleDir *= -1;
+                s.y -= s.speed;
+                if (s.y < -2) {
+                    s.y = h + 2;
+                    s.x = Math.random() * w;
+                }
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                const color = Math.random() > 0.85 ? '167, 139, 250' : '255, 255, 255';
+                ctx.fillStyle = `rgba(${color}, ${s.alpha})`;
+                ctx.fill();
+            });
+            requestAnimationFrame(drawStars);
+        }
+
+        resize();
+        initStars();
+        drawStars();
+        window.addEventListener('resize', () => { resize(); initStars(); });
+
+        document.querySelectorAll('.tab-item').forEach(tab => {
+            tab.addEventListener('click', () => {
+                const activeTab = document.querySelector('.tab-item.active');
+                if (activeTab) activeTab.classList.remove('active');
+                tab.classList.add('active');
+            });
+        });
+    </script>
 </body>
 </html>
