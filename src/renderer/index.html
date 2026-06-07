@@ -19,14 +19,21 @@
     <div id="custom-cursor"></div>
     <div id="custom-cursor-trail"></div>
 
-    <div class="app-container">
-        
+    <div id="welcome-screen">
+        <div class="welcome-card">
+            <img src="assets/images/logo.svg" alt="Logo" class="welcome-logo">
+            <h1 class="welcome-title">GlassCutter</h1>
+            <p class="welcome-subtitle">Professional FFmpeg Frontend</p>
+            <button id="start-btn">Start</button>
+        </div>
+    </div>
+
+    <div class="app-container" id="main-app" style="display: none; opacity: 0;">
         <header id="main-header">
             <div class="header-left">
-                <img src="assets/images/logo.svg" alt="GlassCutter Logo" class="app-logo">
+                <img src="assets/images/logo.svg" alt="Logo" class="app-logo">
                 <span class="app-title">GlassCutter</span>
             </div>
-            
             <nav class="header-center">
                 <ul class="nav-tabs">
                     <li class="tab-item active" data-tab="video">
@@ -43,20 +50,20 @@
                     </li>
                 </ul>
             </nav>
-
             <div class="header-right">
-                <button class="btn-settings" title="Settings">⚙️</button>
+                <button class="btn-settings">⚙️</button>
             </div>
         </header>
-
-        <main id="main-content">
-        </main>
-
+        <main id="main-content"></main>
     </div>
 
     <script>
         const cursor = document.getElementById('custom-cursor');
         const trail = document.getElementById('custom-cursor-trail');
+        const startBtn = document.getElementById('start-btn');
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const mainApp = document.getElementById('main-app');
+        
         let mouseX = 0, mouseY = 0;
         let trailX = 0, trailY = 0;
 
@@ -74,17 +81,37 @@
             trail.style.top = trailY + 'px';
         }, 16);
 
-        document.querySelectorAll('button, .tab-item, a').forEach(el => {
-            el.addEventListener('mouseenter', () => {
-                cursor.style.transform = 'translate(-50%, -50%) scale(2.5)';
-                trail.style.transform = 'translate(-50%, -50%) scale(1.5)';
-                trail.style.borderColor = 'var(--purple-neon)';
+        const interactiveElements = 'button, .tab-item, a';
+        function updateCursorListeners() {
+            document.querySelectorAll(interactiveElements).forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    cursor.style.transform = 'translate(-50%, -50%) scale(2.5)';
+                    trail.style.transform = 'translate(-50%, -50%) scale(1.5)';
+                    trail.style.borderColor = 'var(--purple-neon)';
+                });
+                el.addEventListener('mouseleave', () => {
+                    cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+                    trail.style.transform = 'translate(-50%, -50%) scale(1)';
+                    trail.style.borderColor = 'rgba(123, 111, 255, 0.3)';
+                });
             });
-            el.addEventListener('mouseleave', () => {
-                cursor.style.transform = 'translate(-50%, -50%) scale(1)';
-                trail.style.transform = 'translate(-50%, -50%) scale(1)';
-                trail.style.borderColor = 'rgba(123, 111, 255, 0.3)';
-            });
+        }
+        updateCursorListeners();
+
+        startBtn.addEventListener('click', () => {
+            welcomeScreen.style.transition = 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+            welcomeScreen.style.opacity = '0';
+            welcomeScreen.style.transform = 'scale(1.1)';
+            
+            setTimeout(() => {
+                welcomeScreen.style.display = 'none';
+                mainApp.style.display = 'flex';
+                setTimeout(() => {
+                    mainApp.style.transition = 'opacity 0.8s ease';
+                    mainApp.style.opacity = '1';
+                    updateCursorListeners();
+                }, 50);
+            }, 800);
         });
 
         const canvas = document.getElementById('bg-canvas');
