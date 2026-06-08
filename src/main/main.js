@@ -18,11 +18,10 @@ function createWindow() {
 
 ipcMain.handle('read-view-file', async (event, tabName) => {
   try {
-    const filePath = path.join(__dirname, '../renderer/views', `${tabName}.html`);
+    const filePath = path.join(__dirname, '..', 'renderer', 'views', `${tabName}.html`);
     const content = fs.readFileSync(filePath, 'utf8');
     return content;
   } catch (error) {
-    console.error('Error reading file:', error);
     throw error;
   }
 });
