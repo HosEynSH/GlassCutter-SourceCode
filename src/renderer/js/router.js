@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 updateCursorListeners();
             }
         } catch (error) {
+            console.error("Router error:", error);
             mainContent.innerHTML = `<div>Error loading content</div>`;
         }
     }
@@ -24,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const link = document.createElement('link');
         link.id = 'dynamic-page-style';
         link.rel = 'stylesheet';
-        link.href = `assets/css/${tabName}.css`;
+        link.href = `assets/CSS/${tabName}.css`; 
         
         document.head.appendChild(link);
     }
@@ -38,9 +39,11 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    startBtn.addEventListener('click', () => {
-        setTimeout(() => {
-            loadTab('video');
-        }, 850);
-    });
+    if (startBtn) {
+        startBtn.addEventListener('click', () => {
+            setTimeout(() => {
+                loadTab('video');
+            }, 850);
+        });
+    }
 });
