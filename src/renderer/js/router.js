@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async function loadTab(tabName) {
         try {
-            const response = await fetch(`views/${tabName}.html`);
+            const response = await fetch(`./views/${tabName}.html`);
             if (!response.ok) throw new Error();
             
             const htmlContent = await response.text();
