@@ -12,11 +12,27 @@
 
 .video-dashboard {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 45px;
-    padding: 40px;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    justify-content: center;
+    gap: 16px;
+    padding: 50px;
+    height: calc(100vh - 120px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+.tool-card {
     width: 100%;
-    box-sizing: border-box;
+}
+
+.video-dashboard::-webkit-scrollbar {
+    width: 6px;
+}
+
+.video-dashboard::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
 }
 
 .tool-card.box {
@@ -195,6 +211,7 @@
     line-height: 1.4;
     transition: 0.3s;
 }
+
 
 .tool-card.box:hover .tool-desc {
     color: rgba(255, 255, 255, 0.9);
