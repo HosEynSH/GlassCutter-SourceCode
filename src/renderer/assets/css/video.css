@@ -1,6 +1,13 @@
-html, body {
-    overflow: scroll;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+#video-tab-content {
+    font-family: inherit;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden; 
+}
+
+.tool-title, .tool-desc {
+    font-family: 'Outfit', sans-serif;
 }
 
 .video-dashboard {
