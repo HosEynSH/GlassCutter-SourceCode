@@ -5,10 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async function loadTab(tabName) {
         try {
-            const response = await fetch(`./views/${tabName}.html`);
-            if (!response.ok) throw new Error();
-            
-            const htmlContent = await response.text();
+            const htmlContent = await window.electronAPI.readViewFile(tabName);
             mainContent.innerHTML = htmlContent;
             
             manageDynamicStyles(tabName);
@@ -27,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const link = document.createElement('link');
         link.id = 'dynamic-page-style';
         link.rel = 'stylesheet';
-        link.href = `assets/CSS/${tabName}.css`;
+        link.href = `assets/css/${tabName}.css`;
         
         document.head.appendChild(link);
     }
