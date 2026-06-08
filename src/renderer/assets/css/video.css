@@ -1,7 +1,4 @@
 html, body {
-    --dark-base: #05070f;
-    --glass-bg: rgba(255, 255, 255, 0.03);
-    background-color: var(--dark-base);
     overflow: scroll;
     background: var(--dark-base);
     color: var(--text-main);
