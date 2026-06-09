@@ -78,9 +78,10 @@
             </div>
         </header>
         <main id="main-content"></main>
+        
     </div>
 
-    <script>
+<script>
         const cursor = document.getElementById('custom-cursor');
         const trail = document.getElementById('custom-cursor-trail');
         const startBtn = document.getElementById('start-btn');
@@ -185,13 +186,6 @@
         drawStars();
         window.addEventListener('resize', () => { resize(); initStars(); });
 
-        document.querySelectorAll('.tab-item').forEach(tab => {
-            tab.addEventListener('click', () => {
-                const activeTab = document.querySelector('.tab-item.active');
-                if (activeTab) activeTab.classList.remove('active');
-                tab.classList.add('active');
-            });
-        });
     </script>
     <script src="js/router.js"></script>
 </body>
