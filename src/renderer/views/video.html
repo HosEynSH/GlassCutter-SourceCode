@@ -1,6 +1,5 @@
-<link rel="stylesheet" href="../assets/css/video.css">
 <div id="video-tab-content" class="tab-content active">
-    <di id="video-dashboard" class="video-dashboard"> 
+    <div id="video-dashboard" class="video-dashboard"> 
         <div class="tool-card box" data-action="convert">
             <span></span>
             <div class="content">
@@ -48,7 +47,7 @@
             </div>
         </div>
 
-        <div class="tool-card box" data-action="trim">
+        <div class="tool-card box" data-action="cut">
             <span></span>
             <div class="content">
                 <div class="card-inner-layout">
@@ -203,7 +202,7 @@
             </div>
         </div>
 
-        <div class="tool-card box" data-action="hardsub">
+        <div class="tool-card box" data-action="subtitle">
             <span></span>
             <div class="content">
                 <div class="card-inner-layout">
@@ -229,4 +228,448 @@
             </div>
         </div>
     </div>
+
+    <div id="tools-action-container" class="tools-action-container" style="display: none;">
+        <div id="form-convert" class="tool-action-form">
+            <button class="back-to-dashboard-btn" id="back-to-dashboard">← Back to Dashboard</button>
+            <h3 class="form-title">Convert Video Format</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Output Format</label>
+                    <div class="glass-dropdown-wrapper">
+                        <svg class="dropdown-icon" y="0" xmlns="http://www.w3.org/2000/svg" x="0" width="100" viewBox="0 0 100 100" height="100">
+                            <path stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M60.7,53.6,50,64.3m0,0L39.3,53.6M50,64.3V35.7m0,46.4A32.1,32.1,0,1,1,82.1,50,32.1,32.1,0,0,1,50,82.1Z"></path>
+                        </svg>
+                        <select class="glass-select" id="convert-format">
+                            <option value="mp4">MP4 (H.264)</option>
+                            <option value="mkv">MKV</option>
+                            <option value="avi">AVI</option>
+                            <option value="webm">WebM</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Video Quality (CRF)</label>
+                    <div class="glass-dropdown-wrapper">
+                        <svg class="dropdown-icon" y="0" xmlns="http://www.w3.org/2000/svg" x="0" width="100" viewBox="0 0 100 100" height="100">
+                            <path stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M60.7,53.6,50,64.3m0,0L39.3,53.6M50,64.3V35.7m0,46.4A32.1,32.1,0,1,1,82.1,50,32.1,32.1,0,0,1,50,82.1Z"></path>
+                        </svg>
+                        <select class="glass-select" id="convert-quality">
+                            <option value="18">High Quality (18)</option>
+                            <option value="23">Medium / Default (23)</option>
+                            <option value="28">Low Size (28)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <button class="action-button" data-execute="convert">Run Conversion</button>
+        </div>
+
+        <div id="form-cut" class="tool-action-form">
+            <button class="back-to-dashboard-btn">← Back to Dashboard</button>
+            <h3 class="form-title">Trim Video</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Start Time</label>
+                    <div class="glass-input-wrapper">
+                        <input type="text" id="cut-start" placeholder="00:00:00" class="glass-input">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>End Time / Duration</label>
+                    <div class="glass-input-wrapper">
+                        <input type="text" id="cut-end" placeholder="00:00:10" class="glass-input">
+                    </div>
+                </div>
+            </div>
+            <button class="action-button" data-execute="cut">Trim Video</button>
+        </div>
+
+        <div id="form-fps" class="tool-action-form">
+            <button class="back-to-dashboard-btn">← Back to Dashboard</button>
+            <h3 class="form-title">Change Frame Rate (FPS)</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Target FPS</label>
+                    <div class="glass-dropdown-wrapper">
+                        <svg class="dropdown-icon" y="0" xmlns="http://www.w3.org/2000/svg" x="0" width="100" viewBox="0 0 100 100" height="100">
+                            <path stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M60.7,53.6,50,64.3m0,0L39.3,53.6M50,64.3V35.7m0,46.4A32.1,32.1,0,1,1,82.1,50,32.1,32.1,0,0,1,50,82.1Z"></path>
+                        </svg>
+                        <select class="glass-select" id="fps-value">
+                            <option value="24">24 fps (Cinema)</option>
+                            <option value="30">30 fps (Standard)</option>
+                            <option value="60">60 fps (Smooth)</option>
+                            <option value="custom">Custom FPS</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group" id="fps-custom-group" style="display: none;">
+                    <label>Enter Custom FPS</label>
+                    <div class="glass-input-wrapper">
+                        <input type="number" id="fps-custom" placeholder="e.g. 15" class="glass-input">
+                    </div>
+                </div>
+            </div>
+            <button class="action-button" data-execute="fps">Apply FPS</button>
+        </div>
+
+        <div id="form-watermark" class="tool-action-form">
+            <button class="back-to-dashboard-btn">← Back to Dashboard</button>
+            <h3 class="form-title">Add Watermark Overlay</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Watermark Position</label>
+                    <div class="glass-dropdown-wrapper">
+                        <svg class="dropdown-icon" y="0" xmlns="http://www.w3.org/2000/svg" x="0" width="100" viewBox="0 0 100 100" height="100">
+                            <path stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M60.7,53.6,50,64.3m0,0L39.3,53.6M50,64.3V35.7m0,46.4A32.1,32.1,0,1,1,82.1,50,32.1,32.1,0,0,1,50,82.1Z"></path>
+                        </svg>
+                        <select class="glass-select" id="watermark-pos">
+                            <option value="top-left">Top Left</option>
+                            <option value="top-right">Top Right</option>
+                            <option value="bottom-left">Bottom Left</option>
+                            <option value="bottom-right">Bottom Right</option>
+                            <option value="custom">Custom Coordinates</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group" id="watermark-custom-pos" style="display: none;">
+                    <label>Padding (X : Y)</label>
+                    <div class="glass-input-wrapper" style="display: flex; gap: 5px;">
+                        <input type="number" id="wm-x" placeholder="X (px)" class="glass-input" style="width: 50%;">
+                        <input type="number" id="wm-y" placeholder="Y (px)" class="glass-input" style="width: 50%;">
+                    </div>
+                </div>
+            </div>
+            <button class="action-button" data-execute="watermark">Add Watermark</button>
+        </div>
+
+        <div id="form-extract-audio" class="tool-action-form">
+            <button class="back-to-dashboard-btn">← Back to Dashboard</button>
+            <h3 class="form-title">Extract Audio Track</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Audio Format</label>
+                    <div class="glass-dropdown-wrapper">
+                        <svg class="dropdown-icon" y="0" xmlns="http://www.w3.org/2000/svg" x="0" width="100" viewBox="0 0 100 100" height="100">
+                            <path stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M60.7,53.6,50,64.3m0,0L39.3,53.6M50,64.3V35.7m0,46.4A32.1,32.1,0,1,1,82.1,50,32.1,32.1,0,0,1,50,82.1Z"></path>
+                        </svg>
+                        <select class="glass-select" id="audio-format">
+                            <option value="mp3">MP3 (High Quality)</option>
+                            <option value="wav">WAV (Lossless)</option>
+                            <option value="aac">AAC</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <button class="action-button" data-execute="extract-audio">Extract Audio</button>
+        </div>
+
+        <div id="form-resize" class="tool-action-form">
+            <button class="back-to-dashboard-btn">← Back to Dashboard</button>
+            <h3 class="form-title">Resize Resolution</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Preset Resolution</label>
+                    <div class="glass-dropdown-wrapper">
+                        <svg class="dropdown-icon" y="0" xmlns="http://www.w3.org/2000/svg" x="0" width="100" viewBox="0 0 100 100" height="100">
+                            <path stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M60.7,53.6,50,64.3m0,0L39.3,53.6M50,64.3V35.7m0,46.4A32.1,32.1,0,1,1,82.1,50,32.1,32.1,0,0,1,50,82.1Z"></path>
+                        </svg>
+                        <select class="glass-select" id="resize-preset">
+                            <option value="1920x1080">1080p (Full HD)</option>
+                            <option value="1280x720">720p (HD)</option>
+                            <option value="640x480">480p (SD)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <button class="action-button" data-execute="resize">Resize Video</button>
+        </div>
+
+        <div id="form-compress" class="tool-action-form">
+            <button class="back-to-dashboard-btn">← Back to Dashboard</button>
+            <h3 class="form-title">Compress Video Size</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Target Size Limit</label>
+                    <div class="glass-dropdown-wrapper">
+                        <svg class="dropdown-icon" y="0" xmlns="http://www.w3.org/2000/svg" x="0" width="100" viewBox="0 0 100 100" height="100">
+                            <path stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M60.7,53.6,50,64.3m0,0L39.3,53.6M50,64.3V35.7m0,46.4A32.1,32.1,0,1,1,82.1,50,32.1,32.1,0,0,1,50,82.1Z"></path>
+                        </svg>
+                        <select class="glass-select" id="compress-tier">
+                            <option value="discord">Discord Limit (Under 25MB)</option>
+                            <option value="whatsapp">WhatsApp Limit (Under 16MB)</option>
+                            <option value="half">Reduce Size by 50%</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <button class="action-button" data-execute="compress">Start Compression</button>
+        </div>
+
+        <div id="form-reverse" class="tool-action-form">
+            <button class="back-to-dashboard-btn">← Back to Dashboard</button>
+            <h3 class="form-title">Reverse Video Playback</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Audio Processing</label>
+                    <div class="glass-dropdown-wrapper">
+                        <svg class="dropdown-icon" y="0" xmlns="http://www.w3.org/2000/svg" x="0" width="100" viewBox="0 0 100 100" height="100">
+                            <path stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M60.7,53.6,50,64.3m0,0L39.3,53.6M50,64.3V35.7m0,46.4A32.1,32.1,0,1,1,82.1,50,32.1,32.1,0,0,1,50,82.1Z"></path>
+                        </svg>
+                        <select class="glass-select" id="reverse-audio">
+                            <option value="reverse">Reverse Audio Too</option>
+                            <option value="mute">Mute Audio Track</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <button class="action-button" data-execute="reverse">Generate Reverse Video</button>
+        </div>
+
+        <div id="form-speed" class="tool-action-form">
+            <button class="back-to-dashboard-btn">← Back to Dashboard</button>
+            <h3 class="form-title">Video Speed Controller</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Playback Speed multiplier</label>
+                    <div class="glass-dropdown-wrapper">
+                        <svg class="dropdown-icon" y="0" xmlns="http://www.w3.org/2000/svg" x="0" width="100" viewBox="0 0 100 100" height="100">
+                            <path stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M60.7,53.6,50,64.3m0,0L39.3,53.6M50,64.3V35.7m0,46.4A32.1,32.1,0,1,1,82.1,50,32.1,32.1,0,0,1,50,82.1Z"></path>
+                        </svg>
+                        <select class="glass-select" id="speed-multiplier">
+                            <option value="0.5">0.5x (Slow Motion)</option>
+                            <option value="1.5">1.5x (Fast)</option>
+                            <option value="2.0">2.0x (Timelapse)</option>
+                            <option value="4.0">4.0x (Hyperlapse)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <button class="action-button" data-execute="speed">Apply Speed Change</button>
+        </div>
+
+        <div id="form-rotate" class="tool-action-form">
+            <button class="back-to-dashboard-btn">← Back to Dashboard</button>
+            <h3 class="form-title">Rotate / Flip Video</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Rotation Angle</label>
+                    <div class="glass-dropdown-wrapper">
+                        <svg class="dropdown-icon" y="0" xmlns="http://www.w3.org/2000/svg" x="0" width="100" viewBox="0 0 100 100" height="100">
+                            <path stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M60.7,53.6,50,64.3m0,0L39.3,53.6M50,64.3V35.7m0,46.4A32.1,32.1,0,1,1,82.1,50,32.1,32.1,0,0,1,50,82.1Z"></path>
+                        </svg>
+                        <select class="glass-select" id="rotate-angle">
+                            <option value="90">90 Degrees Clockwise</option>
+                            <option value="180">180 Degrees</option>
+                            <option value="270">90 Degrees Counter-Clockwise</option>
+                            <option value="hflip">Horizontal Flip (Mirror)</option>
+                            <option value="vflip">Vertical Flip</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <button class="action-button" data-execute="rotate">Rotate Video</button>
+        </div>
+
+        <div id="form-add-audio" class="tool-action-form">
+            <button class="back-to-dashboard-btn">← Back to Dashboard</button>
+            <h3 class="form-title">Merge Custom Audio / Music</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Audio Track Mix Mode</label>
+                    <div class="glass-dropdown-wrapper">
+                        <svg class="dropdown-icon" y="0" xmlns="http://www.w3.org/2000/svg" x="0" width="100" viewBox="0 0 100 100" height="100">
+                            <path stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M60.7,53.6,50,64.3m0,0L39.3,53.6M50,64.3V35.7m0,46.4A32.1,32.1,0,1,1,82.1,50,32.1,32.1,0,0,1,50,82.1Z"></path>
+                        </svg>
+                        <select class="glass-select" id="audio-mix-mode">
+                            <option value="replace">Replace Original Audio Completely</option>
+                            <option value="mix">Mix Background Music with Original</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <button class="action-button" data-execute="add-audio">Merge Audio Track</button>
+        </div>
+
+        <div id="form-mute" class="tool-action-form">
+            <button class="back-to-dashboard-btn">← Back to Dashboard</button>
+            <h3 class="form-title">Strip Audio (Mute Video)</h3>
+            <p style="color: var(--text-muted); margin-bottom: 15px; font-size: 0.9rem;">This operation directly copies the video stream and drops all audio tracks safely without re-encoding.</p>
+            <button class="action-button" data-execute="mute">Remove All Audio Tracks</button>
+        </div>
+
+        <div id="form-gif" class="tool-action-form">
+            <button class="back-to-dashboard-btn">← Back to Dashboard</button>
+            <h3 class="form-title">Convert Video Segment to GIF</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>GIF Max Width</label>
+                    <div class="glass-dropdown-wrapper">
+                        <svg class="dropdown-icon" y="0" xmlns="http://www.w3.org/2000/svg" x="0" width="100" viewBox="0 0 100 100" height="100">
+                            <path stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M60.7,53.6,50,64.3m0,0L39.3,53.6M50,64.3V35.7m0,46.4A32.1,32.1,0,1,1,82.1,50,32.1,32.1,0,0,1,50,82.1Z"></path>
+                        </svg>
+                        <select class="glass-select" id="gif-width">
+                            <option value="320">Small (320px Wide)</option>
+                            <option value="480">Medium (480px Wide)</option>
+                            <option value="720">Large (720px Wide)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Frame Rate Optimization</label>
+                    <div class="glass-dropdown-wrapper">
+                        <svg class="dropdown-icon" y="0" xmlns="http://www.w3.org/2000/svg" x="0" width="100" viewBox="0 0 100 100" height="100">
+                            <path stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M60.7,53.6,50,64.3m0,0L39.3,53.6M50,64.3V35.7m0,46.4A32.1,32.1,0,1,1,82.1,50,32.1,32.1,0,0,1,50,82.1Z"></path>
+                        </svg>
+                        <select class="glass-select" id="gif-fps">
+                            <option value="10">10 FPS (Lightweight)</option>
+                            <option value="15">15 FPS (Standard GIF)</option>
+                            <option value="25">25 FPS (Smooth GIF)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <button class="action-button" data-execute="gif">Generate GIF</button>
+        </div>
+
+        <div id="form-subtitle" class="tool-action-form">
+            <button class="back-to-dashboard-btn">← Back to Dashboard</button>
+            <h3 class="form-title">Burn Subtitles Hardcoded (SRT/ASS)</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Subtitle Character Encoding</label>
+                    <div class="glass-dropdown-wrapper">
+                        <svg class="dropdown-icon" y="0" xmlns="http://www.w3.org/2000/svg" x="0" width="100" viewBox="0 0 100 100" height="100">
+                            <path stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M60.7,53.6,50,64.3m0,0L39.3,53.6M50,64.3V35.7m0,46.4A32.1,32.1,0,1,1,82.1,50,32.1,32.1,0,0,1,50,82.1Z"></path>
+                        </svg>
+                        <select class="glass-select" id="sub-encoding">
+                            <option value="utf8">UTF-8 (Standard)</option>
+                            <option value="windows-1256">Windows-1256 (Arabic/Persian Legacy)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <button class="action-button" data-execute="subtitle">Burn Subtitles Into Video</button>
+        </div>
+
+        <div id="form-screenshot" class="tool-action-form">
+            <button class="back-to-dashboard-btn">← Back to Dashboard</button>
+            <h3 class="form-title">Extract Image Frames / Screenshot</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Capture Timestamp</label>
+                    <div class="glass-input-wrapper">
+                        <input type="text" id="screenshot-time" placeholder="00:00:05" class="glass-input">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Image Format</label>
+                    <div class="glass-dropdown-wrapper">
+                        <svg class="dropdown-icon" y="0" xmlns="http://www.w3.org/2000/svg" x="0" width="100" viewBox="0 0 100 100" height="100">
+                            <path stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M60.7,53.6,50,64.3m0,0L39.3,53.6M50,64.3V35.7m0,46.4A32.1,32.1,0,1,1,82.1,50,32.1,32.1,0,0,1,50,82.1Z"></path>
+                        </svg>
+                        <select class="glass-select" id="screenshot-format">
+                            <option value="png">PNG (High Quality Lossless)</option>
+                            <option value="jpg">JPEG (Compressed)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <button class="action-button" data-execute="screenshot">Capture Frame</button>
+        </div>
+
+        <div id="form-analyze" class="tool-action-form">
+            <button class="back-to-dashboard-btn">← Back to Dashboard</button>
+            <h3 class="form-title">FFprobe Media Streams Inspector</h3>
+            <button class="action-button" id="analyze-execute">Run Structural Inspection</button>
+            <div class="analyze-results-box" id="analyze-info" style="margin-top: 15px; color: var(--text-main); font-family: monospace; font-size: 0.85rem;">
+                </div>
+        </div>
+
+        <div id="form-audio-convert" class="tool-action-form">
+            <button class="back-to-dashboard-btn">← Back to Dashboard</button>
+            <h3 class="form-title">Audio Codec Conversion</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Target Audio Codec</label>
+                    <div class="glass-dropdown-wrapper">
+                        <svg class="dropdown-icon" y="0" xmlns="http://www.w3.org/2000/svg" x="0" width="100" viewBox="0 0 100 100" height="100">
+                            <path stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M60.7,53.6,50,64.3m0,0L39.3,53.6M50,64.3V35.7m0,46.4A32.1,32.1,0,1,1,82.1,50,32.1,32.1,0,0,1,50,82.1Z"></path>
+                        </svg>
+                        <select class="glass-select" id="audio-codec">
+                            <option value="aac">AAC (Advanced Audio Codec)</option>
+                            <option value="mp3">MP3 (MPEG Audio)</option>
+                            <option value="flac">FLAC (Lossless)</option>
+                            <option value="opus">Opus (Modern Codec)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <button class="action-button" data-execute="audio-convert">Convert Audio Codec</button>
+        </div>
+
+        <div id="form-audio-replace" class="tool-action-form">
+            <button class="back-to-dashboard-btn">← Back to Dashboard</button>
+            <h3 class="form-title">Audio Track Management</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Audio Action</label>
+                    <div class="glass-dropdown-wrapper">
+                        <svg class="dropdown-icon" y="0" xmlns="http://www.w3.org/2000/svg" x="0" width="100" viewBox="0 0 100 100" height="100">
+                            <path stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M60.7,53.6,50,64.3m0,0L39.3,53.6M50,64.3V35.7m0,46.4A32.1,32.1,0,1,1,82.1,50,32.1,32.1,0,0,1,50,82.1Z"></path>
+                        </svg>
+                        <select class="glass-select" id="audio-action">
+                            <option value="mute">Mute Audio</option>
+                            <option value="replace">Replace with New Track</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <button class="action-button" data-execute="audio-replace">Apply Audio Action</button>
+        </div>
+
+        <div id="form-crop" class="tool-action-form">
+            <button class="back-to-dashboard-btn">← Back to Dashboard</button>
+            <h3 class="form-title">Crop Video Canvas</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Crop Preset</label>
+                    <div class="glass-dropdown-wrapper">
+                        <svg class="dropdown-icon" y="0" xmlns="http://www.w3.org/2000/svg" x="0" width="100" viewBox="0 0 100 100" height="100">
+                            <path stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M60.7,53.6,50,64.3m0,0L39.3,53.6M50,64.3V35.7m0,46.4A32.1,32.1,0,1,1,82.1,50,32.1,32.1,0,0,1,50,82.1Z"></path>
+                        </svg>
+                        <select class="glass-select" id="crop-preset">
+                            <option value="16:9">16:9 (Widescreen)</option>
+                            <option value="4:3">4:3 (Standard)</option>
+                            <option value="1:1">1:1 (Square)</option>
+                            <option value="9:16">9:16 (Vertical)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <button class="action-button" data-execute="crop">Apply Crop</button>
+        </div>
+
+        <div id="form-normalize" class="tool-action-form">
+            <button class="back-to-dashboard-btn">← Back to Dashboard</button>
+            <h3 class="form-title">Audio Normalization & Equalization</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Normalization Level</label>
+                    <div class="glass-dropdown-wrapper">
+                        <svg class="dropdown-icon" y="0" xmlns="http://www.w3.org/2000/svg" x="0" width="100" viewBox="0 0 100 100" height="100">
+                            <path stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M60.7,53.6,50,64.3m0,0L39.3,53.6M50,64.3V35.7m0,46.4A32.1,32.1,0,1,1,82.1,50,32.1,32.1,0,0,1,50,82.1Z"></path>
+                        </svg>
+                        <select class="glass-select" id="normalize-level">
+                            <option value="low">Low (-24 dB)</option>
+                            <option value="medium">Medium (-16 dB)</option>
+                            <option value="high">High (-8 dB)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <button class="action-button" data-execute="normalize">Normalize Audio</button>
+        </div>
+    </div>
+</div>
 </div>
