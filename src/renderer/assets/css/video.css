@@ -496,3 +496,120 @@
     background: rgba(255, 255, 255, 0.1);
     border-radius: 10px;
 }
+
+.glass-input-wrapper {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    width: 100%;
+}
+
+.glass-input-wrapper .glass-input {
+    flex: 1;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.browse-btn, .save-as-btn {
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 18px !important;
+    font-size: 0.85rem !important;
+    font-weight: 500 !important;
+    height: 46px; /* Matching the height of standard glass-input */
+    line-height: 46px;
+    border-radius: 12px !important;
+    flex-shrink: 0;
+}
+
+.process-status-container {
+    width: 100%;
+    margin-top: 22px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 14px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.05);
+    animation: fadeInStatus 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-progress-bar-wrapper {
+    width: 100%;
+    height: 8px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    position: relative;
+}
+
+.glass-progress-bar-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--indigo-primary), var(--purple-neon));
+    border-radius: 6px;
+    box-shadow: 0 0 12px rgba(138, 43, 226, 0.6);
+    transition: width 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.process-meta-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.65);
+    font-family: 'Outfit', sans-serif;
+    letter-spacing: 0.3px;
+}
+
+.process-percent {
+    font-weight: 600;
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.estimated-time-counter {
+    font-variant-numeric: tabular-nums;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.analyze-results-box {
+    margin-top: 15px;
+    padding: 14px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    max-height: 200px;
+    overflow-y: auto;
+    font-family: 'Fira Code', 'Courier New', monospace;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: #a9b7c6;
+    white-space: pre-wrap;
+    word-break: break-all;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.analyze-results-box::-webkit-scrollbar {
+    width: 4px;
+}
+
+.analyze-results-box::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+}
+
+@keyframes fadeInStatus {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
