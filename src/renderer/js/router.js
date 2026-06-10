@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const targetForm = document.getElementById(`form-${actionType}`);
 
                 if (targetForm) {
-                    console.log(`✅ Form found: form-${actionType}`);
+                    console.log(` Form found: form-${actionType}`);
                     
                     dashboard.style.display = 'none'; 
                     
@@ -69,9 +69,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     
                     targetForm.style.setProperty('display', 'block', 'important'); 
                     
-                    console.log(`✅ Container and form displayed`);
+                    console.log(`Container and form displayed`);
                 } else {
-                    console.warn(`❌ فرم مورد نظر یافت نشد: form-${actionType}`);
+                    console.warn(`فرم مورد نظر یافت نشد: form-${actionType}`);
                 }
             });
         });
@@ -90,6 +90,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 console.log(`✅ Returned to dashboard`);
             });
         });
+
+        if (window.videoServiceInstance) {
+            window.videoServiceInstance.init();
+        }
     }
 
     tabItems.forEach(tab => {
