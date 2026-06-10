@@ -236,7 +236,10 @@
 
 
 .tool-action-form {
-    display: none !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     width: 100%;
     max-width: 900px;
     background: var(--glass-bg);
@@ -279,7 +282,6 @@
     border-color: rgba(255, 255, 255, 0.2);
 }
 
-/* عنوان فرم */
 .form-title {
     font-family: 'Outfit', sans-serif;
     font-size: 1.6rem;
@@ -297,6 +299,8 @@
     flex-wrap: wrap;
     gap: 25px;
     margin-bottom: 30px;
+    justify-content: center;
+    width: 100%;
 }
 
 .form-group {
@@ -431,6 +435,9 @@
 
 .action-button {
     position: relative;
+    display: block;
+    width: fit-content;
+    margin: 15px auto 0 auto;
     background: linear-gradient(135deg, var(--indigo-primary), var(--purple-deep));
     border: 1px solid rgba(255, 255, 255, 0.1);
     color: #ffffff;
@@ -438,7 +445,7 @@
     font-size: 1rem;
     font-weight: 600;
     border-radius: 14px;
-    cursor: none;
+    cursor: pointer;
     transition: all 0.3s ease;
     box-shadow: 0 8px 25px rgba(63, 81, 181, 0.2);
     overflow: hidden;
