@@ -1,5 +1,13 @@
 const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('electronAPI', {
-    readViewFile: (tabName) => ipcRenderer.invoke('read-view-file', tabName)
+    readViewFile: (tabName) => ipcRenderer.invoke('read-view-file', tabName),
+
+    selectFile: (options) => ipcRenderer.invoke('dialog:openFile', options),
+    saveFile: (options) => ipcRenderer.invoke('dialog:saveFile', options),
+    executeFFmpeg: (args) => ipcRenderer.invoke('ffmpeg:execute', args),
+    onFFmpegProgress: (callback) => {
+        ipcRenderer.removeAllListeners('ffmpeg:progress');
+        ipcRenderer.on('ffmpeg:progress', (_event, data) => callback(data));
+    }
 });
