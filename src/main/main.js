@@ -1,6 +1,10 @@
-const { app, BrowserWindow, ipcMain } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog } = require('electron');
 const path = require('path');
 const fs = require('fs');
+const { spawn } = require('child_process');
+
+const ffmpegPath = path.join(__dirname, 'bin/win32', 'ffmpeg.exe'); 
+const ffprobePath = path.join(__dirname, 'bin/win32', 'ffprobe.exe');
 
 function createWindow() {
   const win = new BrowserWindow({
@@ -12,23 +16,90 @@ function createWindow() {
       contextIsolation: true
     }
   });
-
   win.loadFile(path.join(__dirname, '../renderer/index.html'));
 }
 
 ipcMain.handle('read-view-file', async (event, tabName) => {
   try {
     const filePath = path.join(__dirname, '..', 'renderer', 'views', `${tabName}.html`);
-    const content = fs.readFileSync(filePath, 'utf8');
-    return content;
+    return fs.readFileSync(filePath, 'utf8');
   } catch (error) {
     throw error;
   }
 });
 
+ipcMain.handle('dialog:openFile', async (event, options) => {
+    const window = BrowserWindow.fromWebContents(event.sender);
+    const { canceled, filePaths } = await dialog.showOpenDialog(window, {
+        title: 'Select Input File',
+        properties: ['openFile'],
+        ...options
+    });
+    if (!canceled) return filePaths[0];
+    return null;
+});
+
+ipcMain.handle('dialog:saveFile', async (event, options) => {
+    const window = BrowserWindow.fromWebContents(event.sender);
+    const { canceled, filePath } = await dialog.showSaveDialog(window, {
+        title: 'Save Destination',
+        ...options
+    });
+    if (!canceled) return filePath;
+    return null;
+});
+
+ipcMain.handle('ffmpeg:execute', (event, args) => {
+    return new Promise((resolve, reject) => {
+        const process = spawn(ffmpegPath, args);
+        let duration = 0;
+        let startTime = 0;
+        let errorLog = '';
+
+        process.stderr.on('data', (data) => {
+            const output = data.toString();
+            errorLog += output;
+
+            const durationMatch = output.match(/Duration: (\d{2}):(\d{2}):(\d{2}\.\d+)/);
+            if (durationMatch && !duration) {
+                duration = parseInt(durationMatch[1]) * 3600 + parseInt(durationMatch[2]) * 60 + parseFloat(durationMatch[3]);
+                startTime = Date.now();
+            }
+
+            const timeMatch = output.match(/time=(\d{2}):(\d{2}):(\d{2}\.\d+)/);
+            if (timeMatch && duration > 0) {
+                const currentTime = parseInt(timeMatch[1]) * 3600 + parseInt(timeMatch[2]) * 60 + parseFloat(timeMatch[3]);
+                let percent = (currentTime / duration) * 100;
+                if(percent > 100) percent = 100;
+
+                const elapsedSec = (Date.now() - startTime) / 1000;
+                if (elapsedSec > 0 && currentTime > 0) {
+                    const currentSpeed = currentTime / elapsedSec;
+                    const remainingSec = (duration - currentTime) / currentSpeed;
+                    
+                    const etaMins = Math.floor(remainingSec / 60).toString().padStart(2, '0');
+                    const etaSecs = Math.floor(remainingSec % 60).toString().padStart(2, '0');
+
+                    event.sender.send('ffmpeg:progress', { 
+                        percent: percent.toFixed(1), 
+                        eta: `${etaMins}:${etaSecs}` 
+                    });
+                }
+            }
+        });
+
+        process.on('close', (code) => {
+            if (code === 0) {
+                resolve({ success: true });
+            } else {
+                reject({ success: false, error: errorLog });
+            }
+        });
+    });
+});
+
 app.whenReady().then(() => {
   createWindow();
-
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();
   });
