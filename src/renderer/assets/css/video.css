@@ -517,7 +517,7 @@
     padding: 0 18px !important;
     font-size: 0.85rem !important;
     font-weight: 500 !important;
-    height: 46px; /* Matching the height of standard glass-input */
+    height: 46px;
     line-height: 46px;
     border-radius: 12px !important;
     flex-shrink: 0;
