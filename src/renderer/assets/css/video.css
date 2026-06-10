@@ -220,7 +220,7 @@
 /* forms */
 
 .tools-action-container {
-    display: none !important;
+    display: none;
     width: 100%;
     height: calc(100vh - 120px);
     overflow-y: auto;
@@ -524,6 +524,7 @@
 }
 
 .process-status-container {
+    display: none;
     width: 100%;
     margin-top: 22px;
     padding: 15px;
@@ -612,4 +613,10 @@
         opacity: 1;
         transform: translateY(0);
     }
+}
+
+.mute-info-text {
+    color: var(--text-muted);
+    margin-bottom: 15px;
+    font-size: 0.9rem;
 }
