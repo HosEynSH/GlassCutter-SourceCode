@@ -87,15 +87,23 @@ ipcMain.handle('ffmpeg:execute', (event, args) => {
                 }
             }
         });
-
         process.on('close', (code) => {
             if (code === 0) {
                 resolve({ success: true });
             } else {
                 reject({ success: false, error: errorLog });
             }
+            
         });
     });
+});
+
+ipcMain.handle('check-file-exists', async (event, filePath) => {
+  try {
+    return fs.existsSync(filePath);
+  } catch (error) {
+    return false;
+  }
 });
 
 app.whenReady().then(() => {

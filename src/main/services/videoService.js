@@ -43,7 +43,7 @@ class VideoService {
         });
     }
 
-    async handleProcess(btn) {
+async handleProcess(btn) {
         if (this.isProcessing) {
             this.showToast('Another process is running. Please wait.', 'error');
             return;
@@ -52,6 +52,15 @@ class VideoService {
         const action = btn.getAttribute('data-execute');
         const form = document.getElementById(`form-${action}`);
         
+        const inputField = form.querySelector(`[id*="-input"]`, `[id$="-path"]`) || form.querySelector('input[type="text"]');
+        if (!inputField || !inputField.value || inputField.value.trim() === "") {
+            this.showToast('Input cannot be empty. Please select the input file first.', 'error');
+            return;
+        }
+
+        const commandArgs = this.buildCommandArgs(action, form);
+        if (!commandArgs) return;
+
         const inputs = form.querySelectorAll('input[required]');
         for (let input of inputs) {
             if (!input.value) {
@@ -60,8 +69,16 @@ class VideoService {
             }
         }
 
-        const commandArgs = this.buildCommandArgs(action, form);
-        if (!commandArgs) return;
+        if (action !== 'analyze') {
+            const outputPathField = form.querySelector(`[id*="-output"]`) || form.querySelectorAll('input[type="text"]')[1];
+            if (outputPathField && outputPathField.value) {
+                const fileExists = await window.electronAPI.checkFileExists(outputPathField.value.trim());
+                if (fileExists) {
+                    this.showToast('Error executing process. probably a file with the same name exists in the current path.', 'error');
+                    return;
+                }
+            }
+        }
 
         this.isProcessing = true;
         btn.style.opacity = '0.5';
@@ -78,25 +95,52 @@ class VideoService {
         progressText.textContent = 'Starting processing... 0%';
         etaText.textContent = 'Calculating ETA...';
 
+        let progressReceived = false;
+        const watchDogTimeout = setTimeout(() => {
+            if (!progressReceived && this.isProcessing) {
+                this.isProcessing = false;
+                btn.style.opacity = '1';
+                btn.style.pointerEvents = 'auto';
+                btn.textContent = btn.getAttribute('data-original-text') || 'Execute Process';
+                this.showToast('Error executing process. probably a file with the same name exists in the current path.', 'error');
+            }
+        }, 10000);
+
         window.electronAPI.onFFmpegProgress((data) => {
+            progressReceived = true;
             progressBar.style.width = `${data.percent}%`;
             progressText.textContent = `Processing... ${data.percent}%`;
             etaText.textContent = `Estimated Time: ~${data.eta}`;
         });
 
         try {
-            await window.electronAPI.executeFFmpeg(commandArgs);
-            this.showToast(`Process '${action}' completed successfully!`, 'success');
+            const result = await window.electronAPI.executeFFmpeg(commandArgs);
+            clearTimeout(watchDogTimeout);
             
-            progressBar.style.width = '100%';
-            progressText.textContent = 'Complete! 100%';
-            etaText.textContent = 'Finished';
+            if (action === 'analyze') {
+                this.showToast('File analysis completed successfully!', 'success');
+                progressBar.style.width = '100%';
+                progressText.textContent = 'Analysis Complete!';
+                etaText.textContent = 'Finished';
+                
+                const metaDisplay = form.querySelector('.metadata-display') || form.querySelector('.analysis-result');
+                if (metaDisplay) {
+                    metaDisplay.textContent = result || 'No meta information extracted.';
+                    metaDisplay.style.display = 'block';
+                }
+            } else {
+                this.showToast(`Process '${action}' completed successfully!`, 'success');
+                progressBar.style.width = '100%';
+                progressText.textContent = 'Complete! 100%';
+                etaText.textContent = 'Finished';
+            }
         } catch (error) {
+            clearTimeout(watchDogTimeout);
             console.error(error);
             const shortError = error.error ? error.error.split('\n').slice(-5).join(' ') : 'Unknown FFmpeg Error';
             this.showToast(`Process failed: ${shortError}`, 'error');
         } finally {
-
+            clearTimeout(watchDogTimeout);
             this.isProcessing = false;
             btn.style.opacity = '1';
             btn.style.pointerEvents = 'auto';
@@ -105,30 +149,72 @@ class VideoService {
         }
     }
 
+
     buildCommandArgs(action, form) {
-        const input = form.querySelector(`[id$="-input-path"], [id$="-video-input"]`)?.value;
-        const output = form.querySelector(`[id$="-output-path"]`)?.value;
+        const input = form.querySelector(`[id*="-input"]`, `[id$="-path"]`)?.value || form.querySelector(`input[type="text"]`)?.value;
+        let output = form.querySelector(`[id*="-output"]`)?.value;
+
+        if (!input || input.trim() === "") {
+            this.showToast('Input cannot be empty. Please select the input file first.', 'error');
+            return null;
+        }
+
+        const lastSlash = input.lastIndexOf('\\') !== -1 ? input.lastIndexOf('\\') : input.lastIndexOf('/');
+        const inputFolder = input.substring(0, lastSlash + 1);
+        const baseFileNameWithExt = input.substring(lastSlash + 1);
+        const dotIdxInput = baseFileNameWithExt.lastIndexOf('.');
+        const inputPureName = dotIdxInput !== -1 ? baseFileNameWithExt.substring(0, dotIdxInput) : baseFileNameWithExt;
+        const inputExt = dotIdxInput !== -1 ? baseFileNameWithExt.substring(dotIdxInput + 1) : 'mp4';
+
+        let targetExt = inputExt;
+        if (action === 'convert') {
+            targetExt = form.querySelector('#convert-format')?.value || 'mp4';
+        } else if (action === 'extract-audio') {
+            targetExt = form.querySelector('#audio-format')?.value || 'mp3';
+        } else if (action === 'gif') {
+            targetExt = 'gif';
+        } else if (action === 'screenshot') {
+            targetExt = form.querySelector('#screenshot-format')?.value || 'png';
+        }
+
+        if (action !== 'analyze') {
+            if (!output || output.trim() === "") {
+                output = `${inputFolder}${inputPureName}_${action}.${targetExt}`;
+            } else {
+                const dotIndex = output.lastIndexOf('.');
+                if (dotIndex !== -1) {
+                    output = output.substring(0, dotIndex) + '.' + targetExt;
+                } else {
+                    output = output + '.' + targetExt;
+                }
+            }
+            const outputPathField = form.querySelector(`[id*="-output"]`) || form.querySelectorAll('input[type="text"]')[1];
+            if (outputPathField) {
+                outputPathField.value = output;
+            }
+        }
 
         switch (action) {
             case 'convert':
                 const vQuality = form.querySelector('#convert-quality').value;
-                return ['-i', input, '-c:v', 'libx264', '-crf', vQuality, '-c:a', 'aac', output];
+                let videoCodec = targetExt === 'webm' ? 'libvpx-vp9' : 'libx264';
+                let audioCodec = targetExt === 'webm' ? 'libvorbis' : 'aac';
+                return ['-i', input, '-c:v', videoCodec, '-crf', vQuality, '-c:a', audioCodec, output];
             
             case 'cut':
                 const start = form.querySelector('#cut-start').value || '00:00:00';
                 const end = form.querySelector('#cut-end').value;
-                let args = ['-ss', start];
-                if (end) args.push('-to', end);
-                args.push('-i', input, '-c', 'copy', output);
-                return args;
+                let cutArgs = ['-ss', start];
+                if (end) cutArgs.push('-to', end);
+                cutArgs.push('-i', input, '-c', 'copy', output);
+                return cutArgs;
 
             case 'compress':
-                return ['-i', input, '-vcodec', 'libx264', '-crf', '32', '-preset', 'faster', '-tune', 'film', output];
+                return ['-i', input, '-vcodec', 'libx264', '-crf', '30', '-preset', 'faster', '-tune', 'film', output];
 
             case 'extract-audio':
-                const aFormat = form.querySelector('#audio-format').value;
-                const aBitrate = form.querySelector('#audio-bitrate-preset').value;
-                return ['-i', input, '-vn', '-c:a', aFormat === 'mp3' ? 'libmp3lame' : 'aac', '-b:a', aBitrate, output];
+                const aBitrate = form.querySelector('#audio-bitrate-preset')?.value || '192k';
+                return ['-i', input, '-vn', '-c:a', targetExt === 'mp3' ? 'libmp3lame' : 'aac', '-b:a', aBitrate, output];
             
             case 'resize':
                 const preset = form.querySelector('#resize-preset').value;
@@ -138,16 +224,84 @@ class VideoService {
                 const speed = parseFloat(form.querySelector('#speed-multiplier').value);
                 const ptsMultiplier = (1 / speed).toFixed(4);
                 return ['-i', input, '-filter_complex', `[0:v]setpts=${ptsMultiplier}*PTS[v];[0:a]atempo=${speed}[a]`, '-map', '[v]', '-map', '[a]', output];
-
-            // برای اضافه کردن بقیه ابزارها به همین الگو ادامه بده...
             
+            case 'fps':
+                const fpsVal = form.querySelector('#fps-value').value;
+                return ['-i', input, '-filter:v', `fps=${fpsVal}`, '-c:a', 'copy', output];
+
+            case 'watermark':
+                const wmPath = form.querySelector('#watermark-file-path').value;
+                const wmPos = form.querySelector('#watermark-pos').value;
+                let overlay = '10:10';
+                if (wmPos === 'top-right') overlay = 'W-w-10:10';
+                if (wmPos === 'bottom-left') overlay = '10:H-h-10';
+                if (wmPos === 'bottom-right') overlay = 'W-w-10:H-h-10';
+                return ['-i', input, '-i', wmPath, '-filter_complex', `overlay=${overlay}`, '-c:a', 'copy', output];
+
+            case 'audio-convert':
+                const acCodec = form.querySelector('#audio-codec').value;
+                return ['-i', input, '-c:v', 'copy', '-c:a', acCodec, output];
+
+            case 'mute':
+                return ['-i', input, '-c', 'copy', '-an', output];
+
+            case 'gif':
+                const gWidth = form.querySelector('#gif-width').value;
+                const gFps = form.querySelector('#gif-fps').value;
+                return ['-i', input, '-vf', `fps=${gFps},scale=${gWidth}:-1:flags=lanczos,split[s0][s1];[s0]palettegen[p];[s1][p]paletteuse`, '-loop', '0', output];
+
+            case 'subtitle':
+                const subPath = form.querySelector('#subtitle-file-path').value;
+                const subEnc = form.querySelector('#sub-encoding').value;
+                const escapedSub = subPath.replace(/\\/g, '/').replace(/:/g, '\\\\:');
+                return ['-i', input, '-vf', `subtitles='${escapedSub}':charenc=${subEnc}`, '-c:a', 'copy', output];
+
+            case 'crop':
+                const cPreset = form.querySelector('#crop-preset').value;
+                let cFilter = 'iw:iw/(16/9)';
+                if (cPreset === '4:3') cFilter = 'iw:iw/(4/3)';
+                if (cPreset === '1:1') cFilter = 'min(iw\\,ih):min(iw\\,ih)';
+                if (cPreset === '9:16') cFilter = 'ih*(9/16):ih';
+                return ['-i', input, '-vf', `crop=${cFilter}`, '-c:a', 'copy', output];
+
+            case 'rotate':
+                const rAngle = form.querySelector('#rotate-angle').value;
+                let rFilter = 'transpose=1';
+                if (rAngle === '180') rFilter = 'transpose=2,transpose=2';
+                if (rAngle === '270') rFilter = 'transpose=2';
+                if (rAngle === 'hflip') rFilter = 'hflip';
+                if (rAngle === 'vflip') rFilter = 'vflip';
+                return ['-i', input, '-vf', rFilter, '-c:a', 'copy', output];
+
+            case 'add-audio':
+                const mixAudio = form.querySelector('#mix-audio-path').value;
+                const mixMode = form.querySelector('#audio-mix-mode').value;
+                if (mixMode === 'replace') {
+                    return ['-i', input, '-i', mixAudio, '-c:v', 'copy', '-c:a', 'aac', '-map', '0:v:0', '-map', '1:a:0', '-shortest', output];
+                } else {
+                    return ['-i', input, '-i', mixAudio, '-filter_complex', '[0:a][1:a]amix=inputs=2:duration=first[a]', '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', output];
+                }
+
+            case 'screenshot':
+                const sTime = form.querySelector('#screenshot-time').value || '00:00:05';
+                return ['-ss', sTime, '-i', input, '-vframes', '1', '-q:v', '2', output];
+
+            case 'normalize':
+                const nLevel = form.querySelector('#normalize-level').value;
+                let iLevel = '-16';
+                if (nLevel === 'low') iLevel = '-24';
+                if (nLevel === 'high') iLevel = '-8';
+                return ['-i', input, '-filter:a', `loudnorm=I=${iLevel}:TP=-1.5:LRA=11`, '-c:v', 'copy', output];
+
+            case 'analyze':
+                return ['-i', input, '-f', 'null', '-'];
+
             default:
                 this.showToast(`Command logic for ${action} is not yet configured.`, 'error');
                 return null;
         }
     }
 
-    // --- سیستم نوتیفیکیشن اختصاصی شیشه‌ای ---
     setupToastContainer() {
         if (!document.getElementById('toast-container')) {
             const container = document.createElement('div');
@@ -209,21 +363,17 @@ class VideoService {
 
         container.appendChild(toast);
 
-        // افکت هاور دکمه کلوز
         const closeBtn = toast.querySelector('.toast-close-btn');
         closeBtn.addEventListener('mouseenter', () => closeBtn.style.color = '#fff');
         closeBtn.addEventListener('mouseleave', () => closeBtn.style.color = 'rgba(255,255,255,0.5)');
         
-        // بستن با کلیک (فقط دستی بسته می‌شود همانطور که خواستی)
         closeBtn.addEventListener('click', () => {
             toast.style.transform = 'translateX(-120%)';
             setTimeout(() => toast.remove(), 400);
         });
 
-        // انیمیشن ورود
         setTimeout(() => toast.style.transform = 'translateX(0)', 50);
     }
 }
 
-// تخصیص به ویندو برای دسترسی عمومی
 window.videoServiceInstance = new VideoService();
