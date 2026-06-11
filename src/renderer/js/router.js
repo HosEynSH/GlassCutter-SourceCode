@@ -87,7 +87,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     form.style.display = 'none';
                 });
                 dashboard.style.display = 'grid';
-                console.log(`✅ Returned to dashboard`);
+                console.log(`Returned to dashboard`);
             });
         });
 

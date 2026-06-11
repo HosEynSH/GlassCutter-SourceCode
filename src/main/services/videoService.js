@@ -427,54 +427,69 @@ class VideoService {
     }
 
     showToast(message, type = 'success') {
-        const container = document.getElementById('toast-container');
-        const toast = document.createElement('div');
-        const isError = type === 'error';
-        const colorMain = isError ? '#ff4b4b' : '#00f0ff';
-        const colorShadow = isError ? 'rgba(255, 75, 75, 0.3)' : 'rgba(0, 240, 255, 0.3)';
-        const iconSVG = isError 
-            ? `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${colorMain}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>`
-            : `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${colorMain}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>`;
+    const container = document.getElementById('toast-container');
+    const toast = document.createElement('div');
+    const isError = type === 'error';
+    const colorMain = isError ? '#ff4b4b' : '#00f0ff';
+    const colorShadow = isError ? 'rgba(255, 75, 75, 0.3)' : 'rgba(0, 240, 255, 0.3)';
+    const iconSVG = isError 
+        ? `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${colorMain}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>`
+        : `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${colorMain}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>`;
 
-        toast.style.cssText = `
-            background: rgba(15, 15, 25, 0.85);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-left: 4px solid ${colorMain};
-            border-radius: 12px;
-            padding: 16px 20px;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            box-shadow: 0 10px 40px ${colorShadow};
-            transform: translateX(-120%);
-            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            max-width: 400px;
-        `;
+    toast.style.cssText = `
+        background: rgba(15, 15, 25, 0.85);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-left: 4px solid ${colorMain};
+        border-radius: 12px;
+        padding: 16px 20px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        box-shadow: 0 10px 40px ${colorShadow};
+        transform: translateX(-120%);
+        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        max-width: 400px;
+    `;
 
-        toast.innerHTML = `
-            <div style="display: flex; align-items: center; justify-content: center; width: 30px; height: 30px;">
-                ${iconSVG}
-            </div>
-            <div style="flex: 1;">
-                <h4 style="margin: 0 0 4px 0; color: #fff; font-family: 'Outfit', sans-serif; font-size: 1rem;">${isError ? 'Process Failed' : 'Success'}</h4>
-                <p style="margin: 0; color: rgba(255, 255, 255, 0.7); font-size: 0.85rem; line-height: 1.4; word-wrap: break-word;">${message}</p>
-            </div>
-            <button class="toast-close-btn" style="background: none; border: none; color: rgba(255,255,255,0.5); cursor: pointer; padding: 5px; border-radius: 50%; transition: 0.3s;">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-            </button>
-        `;
+    toast.innerHTML = `
+        <div style="display: flex; align-items: center; justify-content: center; width: 30px; height: 30px;">
+            ${iconSVG}
+        </div>
+        <div style="flex: 1;">
+            <h4 style="margin: 0 0 4px 0; color: #fff; font-family: 'Outfit', sans-serif; font-size: 1rem;">${isError ? 'Process Failed' : 'Success'}</h4>
+            <p style="margin: 0; color: rgba(255, 255, 255, 0.7); font-size: 0.85rem; line-height: 1.4; word-wrap: break-word;">${message}</p>
+        </div>
+        <button class="toast-close-btn" style="background: none; border: none; color: rgba(255,255,255,0.5); cursor: pointer; padding: 5px; border-radius: 50%; transition: 0.3s;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+    `;
 
-        container.appendChild(toast);
-        const closeBtn = toast.querySelector('.toast-close-btn');
-        closeBtn.addEventListener('mouseenter', () => closeBtn.style.color = '#fff');
-        closeBtn.addEventListener('mouseleave', () => closeBtn.style.color = 'rgba(255,255,255,0.5)');
-        closeBtn.addEventListener('click', () => {
+    container.appendChild(toast);
+
+    let autoHideTimer = setTimeout(() => {
+        if (toast && toast.parentNode) {
             toast.style.transform = 'translateX(-120%)';
-            setTimeout(() => toast.remove(), 400);
-        });
-        setTimeout(() => toast.style.transform = 'translateX(0)', 50);
+            setTimeout(() => {
+                if (toast.parentNode) toast.remove();
+            }, 400);
+        }
+    }, 4000);
+
+    const closeBtn = toast.querySelector('.toast-close-btn');
+    closeBtn.addEventListener('mouseenter', () => closeBtn.style.color = '#fff');
+    closeBtn.addEventListener('mouseleave', () => closeBtn.style.color = 'rgba(255,255,255,0.5)');
+    
+    closeBtn.addEventListener('click', () => {
+        clearTimeout(autoHideTimer);
+        toast.style.transform = 'translateX(-120%)';
+        setTimeout(() => {
+            if (toast.parentNode) toast.remove();
+        }, 400);
+    });
+
+    setTimeout(() => toast.style.transform = 'translateX(0)', 50);
     }
 }
 
