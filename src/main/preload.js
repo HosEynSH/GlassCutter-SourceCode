@@ -7,6 +7,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
     saveFile: (options) => ipcRenderer.invoke('dialog:saveFile', options),
     executeFFmpeg: (args) => ipcRenderer.invoke('ffmpeg:execute', args),
     checkFileExists: (filePath) => ipcRenderer.invoke('check-file-exists', filePath),
+    executeFFprobe: (filePath) => ipcRenderer.invoke('ffprobe:execute', filePath),
     onFFmpegProgress: (callback) => {
         ipcRenderer.removeAllListeners('ffmpeg:progress');
         ipcRenderer.on('ffmpeg:progress', (_event, data) => callback(data));

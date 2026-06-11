@@ -113,6 +113,35 @@ app.whenReady().then(() => {
   });
 });
 
+ipcMain.handle('ffprobe:execute', (event, filePath) => {
+    return new Promise((resolve, reject) => {
+        const args = [
+            '-v', 'quiet',
+            '-print_format', 'json',
+            '-show_format',
+            '-show_streams',
+            filePath
+        ];
+        const process = spawn(ffprobePath, args);
+        let output = '';
+        let errorOutput = '';
+
+        process.stdout.on('data', (data) => {
+            output += data.toString();
+        });
+        process.stderr.on('data', (data) => {
+            errorOutput += data.toString();
+        });
+        process.on('close', (code) => {
+            if (code === 0) {
+                resolve({ success: true, data: output });
+            } else {
+                reject({ success: false, error: errorOutput });
+            }
+        });
+    });
+});
+
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit();
 });
