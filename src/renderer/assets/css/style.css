@@ -113,9 +113,9 @@ body::before {
     background: #ffffff;
     border-radius: 50%;
     pointer-events: none;
-    z-index: 10000;
     transform: translate(-50%, -50%);
     transition: transform 0.2s cubic-bezier(0.1, 1, 0.1, 1);
+    z-index: 10000000000 !important;
 }
 
 #custom-cursor-trail {
@@ -125,8 +125,8 @@ body::before {
     border: 1px solid rgba(167, 139, 250, 0.3);
     border-radius: 50%;
     pointer-events: none;
-    z-index: 9999;
     transform: translate(-50%, -50%);
+    z-index: 10000000000 !important;
 }
 
 #welcome-screen {
@@ -352,4 +352,252 @@ body::before {
     flex: 1;
     margin-top: 1.5rem;
     width: 100%;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 999999;
+  background: rgba(3, 4, 9, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  animation: aboutModalFadeIn 0.25s ease-out forwards;
+  transform: translate3d(0, 0, 99999px) !important;
+  transform-style: preserve-3d !important;
+}
+
+.about-card-container {
+  position: relative;
+  background: #0f1224;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 50px 45px 45px 45px;
+  border-radius: 48px;
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.85);
+  transform: scale(0.9);
+  animation: aboutContainerScaleUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 15px;
+  right: 25px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 2.5rem;
+  cursor: none;
+  z-index: 100000;
+  transition: color 0.2s, transform 0.2s;
+  line-height: 1;
+}
+
+.modal-close-btn:hover {
+  color: #ffffff;
+  transform: scale(1.1);
+}
+
+.about-3d-parent {
+  width: 320px;
+  height: 340px;
+  perspective: 1000px;
+}
+
+.about-3d-card {
+  height: 100%;
+  border-radius: 40px;
+  background: linear-gradient(135deg, var(--indigo-primary) 0%, var(--purple-deep) 100%);
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  transform-style: preserve-3d;
+  box-shadow: rgba(26, 35, 126, 0) 40px 50px 25px -40px, rgba(26, 35, 126, 0.4) 0px 25px 25px -5px;
+}
+
+.glass {
+  transform-style: preserve-3d;
+  position: absolute;
+  inset: 6px;
+  border-radius: 35px;
+  border-top-right-radius: 100%;
+  background: linear-gradient(0deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0.07) 100%);
+  transform: translate3d(0px, 0px, 25px);
+  border-left: 1px solid var(--glass-border);
+  border-bottom: 1px solid var(--glass-border);
+  transition: all 0.5s ease-in-out;
+}
+
+.content {
+  padding: 90px 40px 0px 30px;
+  transform: translate3d(0, 0, 26px);
+}
+
+.content .title {
+  display: block;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 24px;
+  letter-spacing: 0.5px;
+  text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.content .text {
+  display: block;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  margin-top: 15px;
+  line-height: 1.5;
+}
+
+.bottom {
+  padding: 10px 12px;
+  transform-style: preserve-3d;
+  position: absolute;
+  bottom: 25px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  transform: translate3d(0, 0, 26px);
+}
+
+.bottom .social-buttons-container {
+  display: flex;
+  gap: 15px;
+  transform-style: preserve-3d;
+}
+
+.bottom .social-buttons-container .social-button {
+  width: 42px;
+  aspect-ratio: 1;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+  cursor: none;
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out, background 0.3s;
+}
+
+.bottom .social-buttons-container .social-button .svg {
+  width: 22px;
+  fill: #ffffff;
+  transition: fill 0.3s;
+}
+
+.bottom .social-buttons-container .social-button:hover {
+  background: #ffffff;
+}
+
+.bottom .social-buttons-container .social-button:hover .svg {
+  fill: var(--purple-deep);
+}
+
+.bottom .social-buttons-container .social-button:active {
+  background: var(--purple-neon);
+}
+
+.logo {
+  position: absolute;
+  right: 0;
+  top: 0;
+  transform-style: preserve-3d;
+}
+
+.logo .circle {
+  display: block;
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  top: 0;
+  right: 0;
+  box-shadow: inset 0 0 20px rgba(0, 188, 212, 0.2);
+  background: rgba(167, 139, 250, 0.15);
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.logo .circle1 {
+  width: 170px;
+  transform: translate3d(0, 0, 20px);
+  top: 8px;
+  right: 8px;
+}
+
+.logo .circle2 {
+  width: 140px;
+  transform: translate3d(0, 0, 40px);
+  top: 10px;
+  right: 10px;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  transition-delay: 0.1s;
+}
+
+.logo .circle3 {
+  width: 110px;
+  transform: translate3d(0, 0, 60px);
+  top: 17px;
+  right: 17px;
+  transition-delay: 0.2s;
+}
+
+.logo .circle4 {
+  width: 80px;
+  transform: translate3d(0, 0, 80px);
+  top: 23px;
+  right: 23px;
+  transition-delay: 0.3s;
+}
+
+.logo .circle5 {
+  width: 50px;
+  transform: translate3d(0, 0, 100px);
+  top: 30px;
+  right: 30px;
+  display: grid;
+  place-content: center;
+  transition-delay: 0.4s;
+}
+
+.logo .circle5 .svg {
+  width: 22px;
+  color: #00bcd4;
+}
+
+.about-3d-parent:hover .about-3d-card {
+  transform: rotate3d(1, 1, 0, 25deg) scale(1.05);
+  box-shadow: rgba(167, 139, 250, 0.3) 30px 50px 35px -30px, rgba(0, 0, 0, 0.4) 0px 25px 30px 0px;
+}
+
+.about-3d-parent:hover .about-3d-card .bottom .social-buttons-container .social-button {
+  transform: translate3d(0, 0, 50px);
+  box-shadow: rgba(167, 139, 250, 0.4) -5px 20px 15px 0px;
+}
+
+.about-3d-parent:hover .about-3d-card .logo .circle2 { transform: translate3d(0, 0, 60px); }
+.about-3d-parent:hover .about-3d-card .logo .circle3 { transform: translate3d(0, 0, 80px); }
+.about-3d-parent:hover .about-3d-card .logo .circle4 { transform: translate3d(0, 0, 100px); }
+.about-3d-parent:hover .about-3d-card .logo .circle5 { transform: translate3d(0, 0, 120px); }
+
+@keyframes aboutModalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes aboutContainerScaleUp {
+  from { transform: scale(0.9); }
+  to { transform: scale(1); }
 }

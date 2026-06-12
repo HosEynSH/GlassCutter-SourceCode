@@ -70,9 +70,9 @@
                 </nav>
             <div class="header-right">
                 <button class="btn-settings">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-gear" viewBox="0 0 16 16">
-                        <path d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492M5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0"/>
-                        <path d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.893 1.64.902 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.291-.16c.764-.415 1.6.42 1.185 1.185l-.16.291a1.873 1.873 0 0 0 1.115 2.693l.319.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.291c.415.764-.42 1.6-1.185 1.185l-.291-.16a1.873 1.873 0 0 0-2.693 1.115l-.094.319c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.693-1.115l-.291.16c-.764.415-1.6-.42-1.185-1.185l.16-.291a1.873 1.873 0 0 0-1.115-2.693l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094a1.873 1.873 0 0 0 1.115-2.693l-.16-.291c-.415-.764.42-1.6 1.185-1.185l.291.16a1.873 1.873 0 0 0 2.693-1.115z"/>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-info-circle" viewBox="0 0 16 16">
+                        <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
+                        <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0"/>
                     </svg>
                 </button>
             </div>
@@ -80,14 +80,47 @@
         <main id="main-content"></main>
         
     </div>
-
+    <div id="about-modal" class="modal-overlay" style="display: none;">
+    <div class="about-card-container">
+        <button class="modal-close-btn" id="modal-close">&times;</button>
+        <div class="about-3d-parent">
+            <div class="about-3d-card">
+                <div class="logo">
+                    <span class="circle circle1"></span>
+                    <span class="circle circle2"></span>
+                    <span class="circle circle3"></span>
+                    <span class="circle circle4"></span>
+                    <span class="circle circle5">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-code-slash" viewBox="0 0 16 16">
+                            <path d="M10.478 1.647a.5.5 0 1 0-.956-.294l-4 13a.5.5 0 0 0 .956.294zM4.854 4.146a.5.5 0 0 1 0 .708L1.707 8l3.147 3.146a.5.5 0 0 1-.708.708l-3.5-3.5a.5.5 0 0 1 0-.708l3.5-3.5a.5.5 0 0 1 .708 0m6.292 0a.5.5 0 0 0 0 .708L14.293 8l-3.147 3.146a.5.5 0 0 0 .708.708l3.5-3.5a.5.5 0 0 0 0-.708l-3.5-3.5a.5.5 0 0 0-.708 0"/>
+                        </svg>
+                    </span>
+                </div>
+                <div class="glass"></div>
+                <div class="content">
+                    <span class="title">Shahrokh</span>
+                    <span class="text">I am a Computer Engineering student, passionate about UI/UX design and building practical, high-performance tools like GlassCutter.</span>
+                </div>
+                <div class="bottom">
+                    <div class="social-buttons-container">
+                        <button class="social-button social-button1" id="github-btn" title="View GitHub Profile">
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="svg" fill="currentColor">
+                                <path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.161 22 16.416 22 12c0-5.523-4.477-10-10-10z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 <script>
         const cursor = document.getElementById('custom-cursor');
         const trail = document.getElementById('custom-cursor-trail');
         const startBtn = document.getElementById('start-btn');
         const welcomeScreen = document.getElementById('welcome-screen');
         const mainApp = document.getElementById('main-app');
-        
+
         let mouseX = 0, mouseY = 0;
         let trailX = 0, trailY = 0;
 
@@ -105,7 +138,7 @@
             trail.style.top = trailY + 'px';
         }, 16);
 
-        const interactiveElements = 'button, .tab-item, a';
+        const interactiveElements = 'button, .tab-item, a, .social-button, #modal-close, .btn-settings';
         function updateCursorListeners() {
             document.querySelectorAll(interactiveElements).forEach(el => {
                 el.addEventListener('mouseenter', () => {
@@ -186,7 +219,43 @@
         drawStars();
         window.addEventListener('resize', () => { resize(); initStars(); });
 
-    </script>
+        const settingsBtn = document.querySelector('.btn-settings');
+        const aboutModal = document.getElementById('about-modal');
+        const modalClose = document.getElementById('modal-close');
+        const githubBtn = document.getElementById('github-btn');
+
+        if (settingsBtn && aboutModal && modalClose) {
+            settingsBtn.addEventListener('click', () => {
+                aboutModal.style.display = 'flex';
+                const activeTabContent = document.querySelector('.tab-content.active');
+                if (activeTabContent) {
+                    activeTabContent.style.transform = 'none';
+                    activeTabContent.style.perspective = 'none';
+                }
+            });
+
+            modalClose.addEventListener('click', () => {
+                aboutModal.style.display = 'none';
+            });
+
+            aboutModal.addEventListener('click', (e) => {
+                const container = document.querySelector('.about-card-container');
+                if (container && !container.contains(e.target)) {
+                    aboutModal.style.display = 'none';
+                }
+            });
+        }
+
+        if (githubBtn) {
+            githubBtn.addEventListener('click', () => {
+                try {
+                    require('electron').shell.openExternal('https://github.com/HosEynSH');
+                } catch(e) {
+                    window.open('https://github.com/HosEynSH', '_blank');
+                }
+            });
+        }
+</script>
     <script src="../main/services/videoService.js"></script>
     <script src="js/router.js"></script>
 </body>
