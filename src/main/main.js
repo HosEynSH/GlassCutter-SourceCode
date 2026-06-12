@@ -3,8 +3,8 @@ const path = require('path');
 const fs = require('fs');
 const { spawn } = require('child_process');
 
-const ffmpegPath = path.join(__dirname, 'bin/win32', 'ffmpeg.exe'); 
-const ffprobePath = path.join(__dirname, 'bin/win32', 'ffprobe.exe');
+const ffmpegPath = path.join(__dirname, '..', '..', 'bin', 'win32', 'ffmpeg.exe');
+const ffprobePath = path.join(__dirname, '..', '..', 'bin', 'win32', 'ffprobe.exe');
 
 function createWindow() {
   const win = new BrowserWindow({
