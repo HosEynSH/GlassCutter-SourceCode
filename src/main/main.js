@@ -6,13 +6,16 @@ const { spawn } = require('child_process');
 const ffmpegPath = path.join(__dirname, '..', '..', 'bin', 'win32', 'ffmpeg.exe');
 const ffprobePath = path.join(__dirname, '..', '..', 'bin', 'win32', 'ffprobe.exe');
 
+let activeFFmpegProcess = null;
+let activeFFmpegReject = null;
+
 function createWindow() {
   const win = new BrowserWindow({
     width: 1000,
     height: 700,
     icon: path.join(__dirname, '../renderer/assets/images/icon.ico'),
     webPreferences: {
-      preload: path.join(__dirname, 'preload.js'), 
+      preload: path.join(__dirname, 'preload.js'),
       nodeIntegration: false,
       contextIsolation: true
     }
@@ -52,7 +55,14 @@ ipcMain.handle('dialog:saveFile', async (event, options) => {
 
 ipcMain.handle('ffmpeg:execute', (event, args) => {
     return new Promise((resolve, reject) => {
+        if (activeFFmpegProcess) {
+            activeFFmpegProcess.kill();
+            activeFFmpegProcess = null;
+            if (activeFFmpegReject) activeFFmpegReject({ cancelled: true });
+        }
         const process = spawn(ffmpegPath, args);
+        activeFFmpegProcess = process;
+        activeFFmpegReject = reject;
         let duration = 0;
         let startTime = 0;
         let errorLog = '';
@@ -77,26 +87,39 @@ ipcMain.handle('ffmpeg:execute', (event, args) => {
                 if (elapsedSec > 0 && currentTime > 0) {
                     const currentSpeed = currentTime / elapsedSec;
                     const remainingSec = (duration - currentTime) / currentSpeed;
-                    
                     const etaMins = Math.floor(remainingSec / 60).toString().padStart(2, '0');
                     const etaSecs = Math.floor(remainingSec % 60).toString().padStart(2, '0');
-
-                    event.sender.send('ffmpeg:progress', { 
-                        percent: percent.toFixed(1), 
-                        eta: `${etaMins}:${etaSecs}` 
+                    event.sender.send('ffmpeg:progress', {
+                        percent: percent.toFixed(1),
+                        eta: `${etaMins}:${etaSecs}`
                     });
                 }
             }
         });
+
         process.on('close', (code) => {
+            activeFFmpegProcess = null;
+            activeFFmpegReject = null;
             if (code === 0) {
                 resolve({ success: true });
             } else {
                 reject({ success: false, error: errorLog });
             }
-            
         });
     });
+});
+
+ipcMain.handle('ffmpeg:cancel', (event) => {
+    if (activeFFmpegProcess) {
+        activeFFmpegProcess.kill();
+        activeFFmpegProcess = null;
+        if (activeFFmpegReject) {
+            activeFFmpegReject({ cancelled: true });
+            activeFFmpegReject = null;
+        }
+        return { cancelled: true };
+    }
+    return { cancelled: false };
 });
 
 ipcMain.handle('check-file-exists', async (event, filePath) => {
