@@ -601,3 +601,41 @@ body::before {
   from { transform: scale(0.9); }
   to { transform: scale(1); }
 }
+
+#processing-warning-modal button {
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 40px;
+    padding: 10px 28px;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(8px);
+    color: #ffffff;
+    letter-spacing: 0.3px;
+}
+
+#processing-warning-modal button:first-of-type {
+    background: linear-gradient(135deg, var(--indigo-primary), var(--purple-deep));
+    box-shadow: 0 8px 25px rgba(63, 81, 181, 0.2);
+}
+
+#processing-warning-modal button:first-of-type:hover {
+    background: linear-gradient(135deg, var(--purple-deep), var(--purple-neon));
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(167, 139, 250, 0.4);
+    border-color: var(--purple-neon);
+}
+
+#processing-warning-modal button:last-of-type {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+#processing-warning-modal button:last-of-type:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-2px);
+}
