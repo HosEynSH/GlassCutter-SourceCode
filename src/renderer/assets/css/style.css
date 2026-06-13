@@ -115,7 +115,7 @@ body::before {
     pointer-events: none;
     transform: translate(-50%, -50%);
     transition: transform 0.2s cubic-bezier(0.1, 1, 0.1, 1);
-    z-index: 10000000000 !important;
+    z-index: 1000000 !important;
 }
 
 #custom-cursor-trail {
@@ -126,7 +126,7 @@ body::before {
     border-radius: 50%;
     pointer-events: none;
     transform: translate(-50%, -50%);
-    z-index: 10000000000 !important;
+    z-index: 1000000 !important;
 }
 
 #welcome-screen {

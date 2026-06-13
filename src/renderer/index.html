@@ -115,45 +115,55 @@
     </div>
 </div>
 <script>
-        const cursor = document.getElementById('custom-cursor');
-        const trail = document.getElementById('custom-cursor-trail');
+        // const cursor = document.getElementById('custom-cursor');
+        // const trail = document.getElementById('custom-cursor-trail');
+        // let mouseX = 0, mouseY = 0;
+        // let trailX = 0, trailY = 0;
+
+        // document.addEventListener('mousemove', (e) => {
+        //     mouseX = e.clientX;
+        //     mouseY = e.clientY;
+        //     cursor.style.left = mouseX + 'px';
+        //     cursor.style.top = mouseY + 'px';
+        // });
+
+        // setInterval(() => {
+        //     trailX += (mouseX - trailX) * 0.15;
+        //     trailY += (mouseY - trailY) * 0.15;
+        //     trail.style.left = trailX + 'px';
+        //     trail.style.top = trailY + 'px';
+        // }, 16);
+
+        // const interactiveElements = 'button, .tab-item, a, .social-button, #modal-close, .btn-settings';
+        // function updateCursorListeners() {
+        //     document.querySelectorAll(interactiveElements).forEach(el => {
+        //         el.addEventListener('mouseenter', () => {
+        //             cursor.style.transform = 'translate(-50%, -50%) scale(2.5)';
+        //             trail.style.transform = 'translate(-50%, -50%) scale(1.5)';
+        //             trail.style.borderColor = 'var(--purple-neon)';
+        //         });
+        //         el.addEventListener('mouseleave', () => {
+        //             cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+        //             trail.style.transform = 'translate(-50%, -50%) scale(1)';
+        //             trail.style.borderColor = 'rgba(123, 111, 255, 0.3)';
+        //         });
+        //     });
+        // }
+        // updateCursorListeners();
+
         const startBtn = document.getElementById('start-btn');
         const welcomeScreen = document.getElementById('welcome-screen');
         const mainApp = document.getElementById('main-app');
 
-        let mouseX = 0, mouseY = 0;
-        let trailX = 0, trailY = 0;
+        const customCursor = document.getElementById('custom-cursor');
+        const customTrail = document.getElementById('custom-cursor-trail');
+        if (customCursor) customCursor.remove();
+        if (customTrail) customTrail.remove();
 
-        document.addEventListener('mousemove', (e) => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-            cursor.style.left = mouseX + 'px';
-            cursor.style.top = mouseY + 'px';
-        });
-
-        setInterval(() => {
-            trailX += (mouseX - trailX) * 0.15;
-            trailY += (mouseY - trailY) * 0.15;
-            trail.style.left = trailX + 'px';
-            trail.style.top = trailY + 'px';
-        }, 16);
-
-        const interactiveElements = 'button, .tab-item, a, .social-button, #modal-close, .btn-settings';
-        function updateCursorListeners() {
-            document.querySelectorAll(interactiveElements).forEach(el => {
-                el.addEventListener('mouseenter', () => {
-                    cursor.style.transform = 'translate(-50%, -50%) scale(2.5)';
-                    trail.style.transform = 'translate(-50%, -50%) scale(1.5)';
-                    trail.style.borderColor = 'var(--purple-neon)';
-                });
-                el.addEventListener('mouseleave', () => {
-                    cursor.style.transform = 'translate(-50%, -50%) scale(1)';
-                    trail.style.transform = 'translate(-50%, -50%) scale(1)';
-                    trail.style.borderColor = 'rgba(123, 111, 255, 0.3)';
-                });
-            });
-        }
-        updateCursorListeners();
+        document.body.style.cursor = 'auto';
+        const styleOverride = document.createElement('style');
+        styleOverride.textContent = `* { cursor: auto !important; }`;
+        document.head.appendChild(styleOverride);
 
         startBtn.addEventListener('click', () => {
             welcomeScreen.style.transition = 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
@@ -166,7 +176,6 @@
                 setTimeout(() => {
                     mainApp.style.transition = 'opacity 0.8s ease';
                     mainApp.style.opacity = '1';
-                    updateCursorListeners();
                 }, 50);
             }, 800);
         });
