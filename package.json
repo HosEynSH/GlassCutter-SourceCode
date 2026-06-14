@@ -1,5 +1,5 @@
 {
-  "name": "ffmpeg-ui-app",
+  "name": "GlassCutter",
   "version": "1.0.0",
   "description": "A desktop application for FFmpeg video processing",
   "main": "src/main/main.js",

@@ -15,9 +15,9 @@ function createWindow() {
     height: 700,
     icon: path.join(__dirname, '../renderer/assets/images/icon.ico'),
     webPreferences: {
-      preload: path.join(__dirname, 'preload.js'),
-      nodeIntegration: false,
-      contextIsolation: true
+    preload: path.join(__dirname, 'preload.js'),
+    nodeIntegration: false,
+    contextIsolation: true
     }
   });
   win.loadFile(path.join(__dirname, '../renderer/index.html'));
