@@ -82,38 +82,38 @@ class VideoService {
         };
 
         let html = `<div style="font-family: 'Outfit', sans-serif; color: #e0e0e0; font-size: 0.85rem; line-height: .75;">
-<h4 style="color: #00f0ff; margin: 0 0 12px 0;">File Information</h4>
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px;">
-    <span style="color: #aaa;">Filename:</span><span>${format.filename || 'N/A'}</span>
-    <span style="color: #aaa;">Container:</span><span>${format.format_name || 'N/A'}</span>
-    <span style="color: #aaa;">File Size:</span><span>${formatSize(format.size)}</span>
-    <span style="color: #aaa;">Total Bitrate:</span><span>${formatBitrate(format.bit_rate)}</span>
-    <span style="color: #aaa;">Duration:</span><span>${format.duration ? parseFloat(format.duration).toFixed(2) + ' sec' : 'N/A'}</span>
-</div>`;
+            <h4 style="color: #00f0ff; margin: 0 0 12px 0;">File Information</h4>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px;">
+            <span style="color: #aaa;">Filename:</span><span>${format.filename || 'N/A'}</span>
+            <span style="color: #aaa;">Container:</span><span>${format.format_name || 'N/A'}</span>
+            <span style="color: #aaa;">File Size:</span><span>${formatSize(format.size)}</span>
+            <span style="color: #aaa;">Total Bitrate:</span><span>${formatBitrate(format.bit_rate)}</span>
+            <span style="color: #aaa;">Duration:</span><span>${format.duration ? parseFloat(format.duration).toFixed(2) + ' sec' : 'N/A'}</span>
+        </div>`;
 
         if (videoStream) {
             html += `<h4 style="color: #00f0ff; margin: 16px 0 8px 0;">Video Stream</h4>
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px;">
-    <span style="color: #aaa;">Codec:</span><span>${videoStream.codec_name || 'N/A'} (${videoStream.profile || ''})</span>
-    <span style="color: #aaa;">Resolution:</span><span>${videoStream.width || '?'} x ${videoStream.height || '?'}</span>
-    <span style="color: #aaa;">Frame Rate:</span><span>${videoStream.r_frame_rate || 'N/A'} fps</span>
-    <span style="color: #aaa;">Bitrate:</span><span>${formatBitrate(videoStream.bit_rate)}</span>
-    <span style="color: #aaa;">Pixel Format:</span><span>${videoStream.pix_fmt || 'N/A'}</span>
-    <span style="color: #aaa;">Level:</span><span>${videoStream.level || 'N/A'}</span>
-    <span style="color: #aaa;">Total Frames:</span><span>${videoStream.nb_frames || 'N/A'}</span>
-    <span style="color: #aaa;">Duration:</span><span>${videoStream.duration ? parseFloat(videoStream.duration).toFixed(2) + ' sec' : 'N/A'}</span>
-</div>`;
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px;">
+                    <span style="color: #aaa;">Codec:</span><span>${videoStream.codec_name || 'N/A'} (${videoStream.profile || ''})</span>
+                    <span style="color: #aaa;">Resolution:</span><span>${videoStream.width || '?'} x ${videoStream.height || '?'}</span>
+                    <span style="color: #aaa;">Frame Rate:</span><span>${videoStream.r_frame_rate || 'N/A'} fps</span>
+                    <span style="color: #aaa;">Bitrate:</span><span>${formatBitrate(videoStream.bit_rate)}</span>
+                    <span style="color: #aaa;">Pixel Format:</span><span>${videoStream.pix_fmt || 'N/A'}</span>
+                    <span style="color: #aaa;">Level:</span><span>${videoStream.level || 'N/A'}</span>
+                    <span style="color: #aaa;">Total Frames:</span><span>${videoStream.nb_frames || 'N/A'}</span>
+                    <span style="color: #aaa;">Duration:</span><span>${videoStream.duration ? parseFloat(videoStream.duration).toFixed(2) + ' sec' : 'N/A'}</span>
+                </div>`;
         }
 
         if (audioStream) {
             html += `<h4 style="color: #00f0ff; margin: 12px 0 8px 0;">Audio Stream</h4>
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px;">
-    <span style="color: #aaa;">Codec:</span><span>${audioStream.codec_name || 'N/A'}</span>
-    <span style="color: #aaa;">Sample Rate:</span><span>${audioStream.sample_rate ? (audioStream.sample_rate / 1000) + ' kHz' : 'N/A'}</span>
-    <span style="color: #aaa;">Channels:</span><span>${audioStream.channels || 'N/A'} (${audioStream.channel_layout || ''})</span>
-    <span style="color: #aaa;">Bitrate:</span><span>${formatBitrate(audioStream.bit_rate)}</span>
-    <span style="color: #aaa;">Duration:</span><span>${audioStream.duration ? parseFloat(audioStream.duration).toFixed(2) + ' sec' : 'N/A'}</span>
-</div>`;
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px;">
+                    <span style="color: #aaa;">Codec:</span><span>${audioStream.codec_name || 'N/A'}</span>
+                    <span style="color: #aaa;">Sample Rate:</span><span>${audioStream.sample_rate ? (audioStream.sample_rate / 1000) + ' kHz' : 'N/A'}</span>
+                    <span style="color: #aaa;">Channels:</span><span>${audioStream.channels || 'N/A'} (${audioStream.channel_layout || ''})</span>
+                    <span style="color: #aaa;">Bitrate:</span><span>${formatBitrate(audioStream.bit_rate)}</span>
+                    <span style="color: #aaa;">Duration:</span><span>${audioStream.duration ? parseFloat(audioStream.duration).toFixed(2) + ' sec' : 'N/A'}</span>
+                </div>`;
         }
 
         if (!videoStream && !audioStream) {
@@ -347,7 +347,9 @@ class VideoService {
                 cutArgs.push('-i', input, '-c', 'copy', output);
                 return cutArgs;
             case 'compress':
-                return ['-i', input, '-vcodec', 'libx264', '-crf', '30', '-preset', 'faster', '-tune', 'film', output];
+                const modeCompress = form.querySelector('#compress-tier').value;
+                if (modeCompress === "half") return ['-i', input, '-vf', 'scale=854:480', '-c:v', 'libx264', '-crf', '28', '-preset', 'fast', '-c:a', 'aac', '-b:a', '64k', output];
+                return ['-i', input, '-vf', 'scale=1280:720', '-c:v', 'libx264', '-crf', '28', '-preset', 'fast', '-c:a', 'aac', '-b:a', '64k', output];
             case 'extract-audio':
                 const aBitrate = form.querySelector('#audio-bitrate-preset')?.value || '192k';
                 return ['-i', input, '-vn', '-c:a', targetExt === 'mp3' ? 'libmp3lame' : 'aac', '-b:a', aBitrate, output];
