@@ -35,19 +35,58 @@ class VideoService {
                 const filePath = await window.electronAPI.selectFile({
                     filters: [{ name: 'Media Files', extensions: ['mp4', 'mkv', 'avi', 'webm', 'mp3', 'wav', 'png', 'jpg'] }]
                 });
-                if (filePath) inputField.value = filePath;
+                
+                if (filePath) {
+                    inputField.value = filePath;
+                    
+                    const currentForm = btn.closest('.tool-action-form');
+                    if (currentForm) {
+                        const saveBtn = currentForm.querySelector('.save-as-btn');
+                        const outputField = currentForm.querySelector('.glass-input[id$="-output"]') || currentForm.querySelectorAll('.glass-input')[1];
+                        
+                        if (outputField && saveBtn) {
+                            const suffix = saveBtn.getAttribute('data-suffix') || '_processed';
+                            const ext = saveBtn.getAttribute('data-ext') || 'mp4';
+                            const lastDot = filePath.lastIndexOf('.');
+                            let baseName = filePath;
+                            if (lastDot !== -1) {
+                                baseName = filePath.substring(0, lastDot);
+                            }
+                            outputField.value = `${baseName}${suffix}.${ext}`;
+                        }
+                    }
+                }
             });
         });
 
         document.querySelectorAll('.save-as-btn').forEach(btn => {
             btn.addEventListener('click', async (e) => {
                 e.preventDefault();
-                const inputWrapper = e.target.closest('.glass-input-wrapper');
-                const inputField = inputWrapper.querySelector('.glass-input');
+                const currentForm = btn.closest('.tool-action-form');
+                if (!currentForm) return;
+
+                const inputField = currentForm.querySelector('.glass-input');
+                const outputField = currentForm.querySelector('.glass-input[id$="-output"]') || currentForm.querySelectorAll('.glass-input')[1];
+                if (!inputField || !outputField) return;
+
+                const suffix = btn.getAttribute('data-suffix') || '_processed';
+                const ext = btn.getAttribute('data-ext') || 'mp4';
+
+                let defaultPath = '';
+                if (inputField.value) {
+                    const lastDot = inputField.value.lastIndexOf('.');
+                    const baseName = lastDot !== -1 ? inputField.value.substring(0, lastDot) : inputField.value;
+                    defaultPath = `${baseName}${suffix}.${ext}`;
+                }
+
                 const filePath = await window.electronAPI.saveFile({
-                    filters: [{ name: 'All Files', extensions: ['*'] }]
+                    defaultPath: defaultPath,
+                    filters: [{ name: 'Media Files', extensions: [ext] }]
                 });
-                if (filePath) inputField.value = filePath;
+
+                if (filePath) {
+                    outputField.value = filePath;
+                }
             });
         });
     }
@@ -306,6 +345,9 @@ class VideoService {
         const inputExt = dotIdxInput !== -1 ? baseFileNameWithExt.substring(dotIdxInput + 1) : 'mp4';
 
         let targetExt = inputExt;
+        const saveBtn = form.querySelector('.save-as-btn');
+        const suffix = saveBtn?.getAttribute('data-suffix') || `_${action}`;
+        
         if (action === 'convert') {
             targetExt = form.querySelector('#convert-format')?.value || 'mp4';
         } else if (action === 'extract-audio') {
@@ -317,16 +359,8 @@ class VideoService {
         }
 
         if (action !== 'analyze') {
-            if (!output || output.trim() === "") {
-                output = `${inputFolder}${inputPureName}_${action}.${targetExt}`;
-            } else {
-                const dotIndex = output.lastIndexOf('.');
-                if (dotIndex !== -1) {
-                    output = output.substring(0, dotIndex) + '.' + targetExt;
-                } else {
-                    output = output + '.' + targetExt;
-                }
-            }
+            output = `${inputFolder}${inputPureName}${suffix}.${targetExt}`;
+            
             const outputPathField = form.querySelector(`[id*="-output"]`) || form.querySelectorAll('input[type="text"]')[1];
             if (outputPathField) {
                 outputPathField.value = output;
