@@ -62,6 +62,12 @@ document.addEventListener('DOMContentLoaded', () => {
             if (window.videoServiceInstance && typeof window.videoServiceInstance.cancelProcess === 'function') {
                 window.videoServiceInstance.cancelProcess();
             }
+            if (window.audioServiceInstance && typeof window.audioServiceInstance.cancelProcess === 'function') {
+                window.audioServiceInstance.cancelProcess();
+            }
+            if (window.imageServiceInstance && typeof window.imageServiceInstance.cancelProcess === 'function') {
+                window.imageServiceInstance.cancelProcess();
+            }
             if (pendingTabChange) {
                 pendingTabChange();
                 pendingTabChange = null;
@@ -77,9 +83,15 @@ document.addEventListener('DOMContentLoaded', () => {
             const htmlContent = await window.electronAPI.readViewFile(tabName);
             mainContent.innerHTML = htmlContent;
             manageDynamicStyles(tabName);
+            
             if (tabName === 'video') {
                 setTimeout(() => initVideoTools(), 60);
+            } else if (tabName === 'audio') {
+                setTimeout(() => initAudioTools(), 60);
+            } else if (tabName === 'image') {
+                setTimeout(() => initImageTools(), 60);
             }
+
             if (typeof updateCursorListeners === 'function') {
                 updateCursorListeners();
             }
@@ -105,7 +117,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const allForms = document.querySelectorAll('.tool-action-form');
 
         if (!dashboard || !actionContainer) {
-            console.error("Dashboard or tools container not found");
+            console.error("Video dashboard or tools container not found");
             return;
         }
 
@@ -139,6 +151,86 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    function initAudioTools() {
+        const dashboard = document.getElementById('audio-dashboard');
+        const actionContainer = document.getElementById('audio-tools-action-container');
+        const allForms = document.querySelectorAll('.tool-action-form');
+
+        if (!dashboard || !actionContainer) {
+            console.error("Audio dashboard or tools container not found");
+            return;
+        }
+
+        const audioCards = dashboard.querySelectorAll('.card');
+        audioCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const actionType = card.getAttribute('data-action');
+                const targetForm = document.getElementById(`form-${actionType}`);
+                if (targetForm) {
+                    dashboard.style.display = 'none';
+                    allForms.forEach(form => { form.style.display = 'none'; });
+                    actionContainer.style.setProperty('display', 'flex', 'important');
+                    targetForm.style.setProperty('display', 'block', 'important');
+                } else {
+                    console.warn(`Form not found: form-${actionType}`);
+                }
+            });
+        });
+
+        const backBtns = actionContainer.querySelectorAll('.back-to-dashboard-btn');
+        backBtns.forEach(backBtn => {
+            backBtn.addEventListener('click', () => {
+                actionContainer.style.setProperty('display', 'none', 'important');
+                allForms.forEach(form => { form.style.display = 'none'; });
+                dashboard.style.display = 'grid';
+            });
+        });
+
+        if (window.audioServiceInstance) {
+            window.audioServiceInstance.init();
+        }
+    }
+
+    function initImageTools() {
+        const dashboard = document.getElementById('image-dashboard');
+        const actionContainer = document.getElementById('image-tools-action-container');
+        const allForms = document.querySelectorAll('.tool-action-form');
+
+        if (!dashboard || !actionContainer) {
+            console.error("Image dashboard or tools container not found");
+            return;
+        }
+
+        const imageCards = dashboard.querySelectorAll('.card');
+        imageCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const actionType = card.getAttribute('data-action');
+                const targetForm = document.getElementById(`form-${actionType}`);
+                if (targetForm) {
+                    dashboard.style.display = 'none';
+                    allForms.forEach(form => { form.style.display = 'none'; });
+                    actionContainer.style.setProperty('display', 'flex', 'important');
+                    targetForm.style.setProperty('display', 'block', 'important');
+                } else {
+                    console.warn(`Form not found: form-${actionType}`);
+                }
+            });
+        });
+
+        const backBtns = actionContainer.querySelectorAll('.back-to-dashboard-btn');
+        backBtns.forEach(backBtn => {
+            backBtn.addEventListener('click', () => {
+                actionContainer.style.setProperty('display', 'none', 'important');
+                allForms.forEach(form => { form.style.display = 'none'; });
+                dashboard.style.display = 'grid';
+            });
+        });
+
+        if (window.imageServiceInstance) {
+            window.imageServiceInstance.init();
+        }
+    }
+
     let currentTab = 'video';
 
     tabItems.forEach(tab => {
@@ -146,11 +238,11 @@ document.addEventListener('DOMContentLoaded', () => {
             const newTab = tab.getAttribute('data-tab');
             if (newTab === currentTab) return;
 
-            const isProcessing = window.videoServiceInstance && typeof window.videoServiceInstance.isProcessingNow === 'function'
-                ? window.videoServiceInstance.isProcessingNow()
-                : false;
+            const isVideoProcessing = window.videoServiceInstance && typeof window.videoServiceInstance.isProcessingNow === 'function' ? window.videoServiceInstance.isProcessingNow() : false;
+            const isAudioProcessing = window.audioServiceInstance && typeof window.audioServiceInstance.isProcessingNow === 'function' ? window.audioServiceInstance.isProcessingNow() : false;
+            const isImageProcessing = window.imageServiceInstance && typeof window.imageServiceInstance.isProcessingNow === 'function' ? window.imageServiceInstance.isProcessingNow() : false;
 
-            if (isProcessing) {
+            if (isVideoProcessing || isAudioProcessing || isImageProcessing) {
                 const modal = createWarningModal();
                 modal.style.display = 'flex';
                 pendingTabChange = () => {
