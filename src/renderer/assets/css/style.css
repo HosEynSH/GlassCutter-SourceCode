@@ -9,6 +9,7 @@
     --text-main: #ffffff;
     --text-muted: rgba(255, 255, 255, 0.45);
 }
+
 @font-face {
     font-family: 'Inter';
     src: url('../fonts/Inter-Regular.woff2') format('woff2');
