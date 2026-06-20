@@ -397,9 +397,9 @@ class VideoService {
             case 'fps':
                 const fpsVal = form.querySelector('#fps-value').value;
                 return ['-i', input, '-filter:v', `fps=${fpsVal}`, '-c:a', 'copy', output];
-                case 'volume':
-                    const volumeFactor = parseFloat(form.querySelector('#volume-factor').value) || 1.0;
-                    return ['-i', input, '-af', `volume=${volumeFactor}`, '-c:v', 'copy', output];
+            case 'volume':
+                const volumeFactor = parseFloat(form.querySelector('#volume-factor').value) || 1.0;
+                return ['-i', input, '-af', `volume=${volumeFactor}`, '-c:v', 'copy', output];
             case 'audio-convert':
                 const acCodec = form.querySelector('#audio-codec').value;
                 return ['-i', input, '-c:v', 'copy', '-c:a', acCodec, output];
