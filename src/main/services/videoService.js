@@ -192,7 +192,7 @@ class VideoService {
         if (outputPathField && outputPathField.value) {
             const fileExists = await window.electronAPI.checkFileExists(outputPathField.value.trim());
             if (fileExists) {
-                this.showToast('Error: output file already exists. Choose a different path.', 'error');
+                this.showToast('output file already exists. Choose a different path.', 'error');
                 return;
             }
         }
@@ -397,14 +397,9 @@ class VideoService {
             case 'fps':
                 const fpsVal = form.querySelector('#fps-value').value;
                 return ['-i', input, '-filter:v', `fps=${fpsVal}`, '-c:a', 'copy', output];
-            case 'watermark':
-                const wmPath = form.querySelector('#watermark-file-path').value;
-                const wmPos = form.querySelector('#watermark-pos').value;
-                let overlay = '10:10';
-                if (wmPos === 'top-right') overlay = 'W-w-10:10';
-                if (wmPos === 'bottom-left') overlay = '10:H-h-10';
-                if (wmPos === 'bottom-right') overlay = 'W-w-10:H-h-10';
-                return ['-i', input, '-i', wmPath, '-filter_complex', `overlay=${overlay}`, '-c:a', 'copy', output];
+                case 'volume':
+                    const volumeFactor = parseFloat(form.querySelector('#volume-factor').value) || 1.0;
+                    return ['-i', input, '-af', `volume=${volumeFactor}`, '-c:v', 'copy', output];
             case 'audio-convert':
                 const acCodec = form.querySelector('#audio-codec').value;
                 return ['-i', input, '-c:v', 'copy', '-c:a', acCodec, output];
