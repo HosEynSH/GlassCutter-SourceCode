@@ -260,7 +260,7 @@ class AudioService {
                 const start = getVal('#audio-ringtone-start', '00:00:00');
                 const end = getVal('#audio-ringtone-end', '00:00:30');
                 const format = getVal('#audio-ringtone-format', 'mp3');
-                args.push('-ss', start, '-to', end);
+                args = ['-ss', start, '-i', input, '-to', end, '-vn'];
                 if (format === 'm4r') {
                     args.push('-acodec', 'aac', '-f', 'ipod');
                 } else {
@@ -333,8 +333,8 @@ class AudioService {
 
         window.electronAPI.onFFmpegProgress((data) => {
             progressReceived = true;
-            if (data && typeof data.percent === 'number') {
-                const percent = Math.min(Math.max(data.percent, 0), 100);
+            if (data && data.percent !== undefined) {
+                const percent = Math.min(Math.max(parseFloat(data.percent), 0), 100);
                 if (progressBar) progressBar.style.width = `${percent}%`;
                 if (progressText) progressText.textContent = `Processing... ${Math.round(percent)}%`;
                 if (etaText) etaText.textContent = `Estimated Time: ~${data.eta || '00:00:00'}`;
