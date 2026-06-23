@@ -172,6 +172,22 @@
                 </div>
             </div>
         </div>
+        
+        <div class="card tool-card box" data-action="audio-bass">
+            <span></span>
+            <div class="content">
+                <div class="card-inner-layout">
+                    <div class="tool-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 56 56">
+                            <path d="M0 0h56v56H0z" fill="none" />
+                            <path fill="currentColor" d="M19.236 30.655a13 13 0 0 1 2.227 2.31l.875-5.89l2.977 25.75c.187 1.541 2.394 1.52 2.518 0l2.749-30.706l2.727 30.686c.125 1.562 2.331 1.562 2.519 0l2.977-25.73l2.56 16.716c.167 1.27 2.207 1.27 2.499 0l2.893-13.428l.625 2.52c.187.686.666.936 1.228.936h5.912c.833 0 1.478-.645 1.478-1.457a1.47 1.47 0 0 0-1.478-1.478h-4.996L47.86 24.43c-.374-1.395-2.185-1.395-2.477 0l-2.582 12.158l-2.934-19.173c-.23-1.52-2.332-1.478-2.52.02L34.724 40.19L31.851 7.714c-.145-1.562-2.415-1.562-2.56 0L26.418 40.19l-2.623-22.754c-.187-1.541-2.29-1.541-2.52-.021ZM15.78 24.43c-.291-1.29-2.144-1.29-2.498 0l-.77 2.977c1.498.209 2.893.666 4.163 1.312Zm-5.204 26.814c5.745 0 10.575-4.788 10.575-10.576c0-5.808-4.767-10.575-10.575-10.575C4.788 30.093 0 34.86 0 40.668c0 5.83 4.788 10.576 10.576 10.576m.02-3.706c-.728 0-1.374-.5-1.374-1.29v-4.31H5.246c-.708 0-1.29-.583-1.29-1.27c0-.707.582-1.29 1.29-1.29h3.976v-4.31c0-.77.646-1.27 1.374-1.27c.708 0 1.354.5 1.354 1.27v4.31h3.976c.708 0 1.27.583 1.27 1.29c0 .687-.562 1.27-1.27 1.27H11.95v4.31c0 .79-.646 1.29-1.354 1.29" />
+                        </svg>
+                    </div>
+                    <h3 class="tool-title">Bass Boost</h3>
+                    <p class="tool-desc">Increase Low Frequencies</p>
+                </div>
+            </div>
+        </div>
 
         <div class="card tool-card box" data-action="audio-tempo">
             <span></span>
@@ -471,9 +487,13 @@
                         </svg>
                         <select class="glass-select" id="audio-volume-level">
                             <option value="0.5">50%</option>
+                            <option value="0.75">75%</option>
                             <option value="1.0">100%</option>
                             <option value="2.0">200%</option>
                             <option value="4.0">400%</option>
+                            <option value="6.0">600%</option>
+                            <option value="8.0">800%</option>
+                            <option value="10.0">1000%</option>
                         </select>
                     </div>
                 </div>
@@ -683,6 +703,51 @@
             </div>
         </div>
 
+        <div id="form-audio-bass" class="tool-action-form">
+            <button class="back-to-dashboard-btn">← Back to Dashboard</button>
+            <h3 class="form-title">Bass Boost</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Input File</label>
+                    <div class="glass-input-wrapper">
+                        <input type="text" id="audio-bass-input-path" placeholder="Select source audio..." class="glass-input" readonly required>
+                        <button class="action-button browse-btn">Browse</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Output Destination</label>
+                    <div class="glass-input-wrapper">
+                        <input type="text" id="audio-bass-output-path" placeholder="Set save destination..." class="glass-input" readonly required>
+                        <button class="action-button save-as-btn">Save As</button>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Bass Boost Level (dB)</label>
+                    <div class="glass-dropdown-wrapper">
+                        <svg class="dropdown-icon" y="0" xmlns="http://www.w3.org/2000/svg" x="0" width="100" viewBox="0 0 100 100" height="100">
+                            <path stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M60.7,53.6,50,64.3m0,0L39.3,53.6M50,64.3V35.7m0,46.4A32.1,32.1,0,1,1,82.1,50,32.1,32.1,0,0,1,50,82.1Z"></path>
+                        </svg>
+                        <select class="glass-select" id="audio-bass-level">
+                            <option value="5">+5 dB (Light)</option>
+                            <option value="10" selected>+10 dB (Moderate)</option>
+                            <option value="15">+15 dB (Strong)</option>
+                            <option value="20">+20 dB (Heavy)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <button class="action-button" data-execute="audio-bass">Apply Bass Boost</button>
+            <div class="process-status-container">
+                <div class="glass-progress-bar-wrapper"><div class="glass-progress-bar-fill"></div></div>
+                <div class="process-meta-info">
+                    <span class="process-percent">Processing... 0%</span>
+                    <span class="estimated-time-counter">Estimated Time: ~00:00:00</span>
+                </div>
+            </div>
+        </div>
+
         <div id="form-audio-tempo" class="tool-action-form">
             <button class="back-to-dashboard-btn">← Back to Dashboard</button>
             <h3 class="form-title">Change Audio Tempo</h3>
@@ -715,6 +780,7 @@
                             <option value="1.0">1.0x</option>
                             <option value="1.5">1.5x</option>
                             <option value="2.0">2.0x</option>
+                            <option value="4.0">4.0x</option>
                         </select>
                     </div>
                 </div>
