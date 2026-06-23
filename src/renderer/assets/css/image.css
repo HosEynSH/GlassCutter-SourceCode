@@ -1,0 +1,47 @@
+@import url("video.css");
+
+#image-tab-content {
+    font-family: inherit;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.image-dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    justify-content: center;
+    gap: 16px;
+    padding: 50px;
+    height: calc(100vh - 120px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+.image-dashboard::-webkit-scrollbar {
+    width: 6px;
+}
+
+.image-dashboard::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+}
+
+.image-dashboard .tool-card.box {
+    cursor: pointer;
+}
+
+.image-dashboard .tool-card.box::before,
+.image-dashboard .tool-card.box::after {
+    pointer-events: none !important;
+}
+
+.image-dashboard .tool-card.box span {
+    pointer-events: none !important;
+}
+
+.image-dashboard .tool-card.box .content {
+    pointer-events: auto !important;
+}
