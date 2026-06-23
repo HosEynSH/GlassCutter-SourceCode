@@ -268,6 +268,11 @@ class AudioService {
                 }
                 break;
             }
+            case 'audio-bass': {
+                const gain = getVal('#audio-bass-level', '10');
+                args.push('-af', `bass=g=${gain}:f=110:w=0.6`);
+                break;
+            }
             case 'audio-tempo': {
                 const speed = getVal('#audio-tempo-value', '1.0');
                 args.push('-af', `atempo=${speed}`);
