@@ -382,7 +382,8 @@ class VideoService {
                 return cutArgs;
             case 'compress':
                 const modeCompress = form.querySelector('#compress-tier').value;
-                if (modeCompress === "half") return ['-i', input, '-vf', 'scale=854:480', '-c:v', 'libx264', '-crf', '28', '-preset', 'fast', '-c:a', 'aac', '-b:a', '64k', output];
+                if (modeCompress === "half") return ['-i', input, '-vf', 'scale=256:144', '-c:v', 'libx264', '-crf', '28', '-preset', 'fast', '-c:a', 'aac', '-b:a', '64k', output];
+                if (modeCompress === "whatsapp" || modeCompress === "discord") return ['-i', input, '-vf', 'scale=854:480', '-c:v', 'libx264', '-crf', '28', '-preset', 'fast', '-c:a', 'aac', '-b:a', '64k', output];
                 return ['-i', input, '-vf', 'scale=1280:720', '-c:v', 'libx264', '-crf', '28', '-preset', 'fast', '-c:a', 'aac', '-b:a', '64k', output];
             case 'extract-audio':
                 const aBitrate = form.querySelector('#audio-bitrate-preset')?.value || '192k';
