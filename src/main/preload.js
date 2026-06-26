@@ -8,6 +8,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
     cancelFFmpeg: () => ipcRenderer.invoke('ffmpeg:cancel'),
     checkFileExists: (filePath) => ipcRenderer.invoke('check-file-exists', filePath),
     executeFFprobe: (filePath) => ipcRenderer.invoke('ffprobe:execute', filePath),
+    executeSharp: (action, options) => ipcRenderer.invoke('sharp:execute', { action, options }),
+    cancelSharp: () => ipcRenderer.invoke('sharp:cancel'),
     onFFmpegProgress: (callback) => {
         ipcRenderer.removeAllListeners('ffmpeg:progress');
         ipcRenderer.on('ffmpeg:progress', (_event, data) => callback(data));
