@@ -105,21 +105,6 @@
                 </div>
             </div>
         </div>
-        <div class="card tool-card box" data-action="image-watermark">
-            <span></span>
-            <div class="content">
-                <div class="card-inner-layout">
-                    <div class="tool-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
-                            <path d="M0 0h24v24H0z" fill="none" />
-                            <path fill="currentColor" d="M11 17h7q.425 0 .713-.288T19 16v-4q0-.425-.288-.712T18 11h-7q-.425 0-.712.288T10 12v4q0 .425.288.713T11 17m-7 3q-.825 0-1.412-.587T2 18V6q0-.825.588-1.412T4 4h16q.825 0 1.413.588T22 6v12q0 .825-.587 1.413T20 20zm0-2h16V6H4zm0 0V6z" />
-                        </svg>
-                    </div>
-                    <h3 class="tool-title">Watermark</h3>
-                    <p class="tool-desc">Add Text or Logo Overlay</p>
-                </div>
-            </div>
-        </div>
     </div>
 
     <div id="image-tools-action-container" class="tools-action-container" style="display: none;">
@@ -166,7 +151,7 @@
                         <select class="glass-select" id="image-convert-quality">
                             <option value="80">80%</option>
                             <option value="90">90%</option>
-                            <option value="100">100%</option>
+                            <option value="100" selected>100%</option>
                         </select>
                     </div>
                 </div>
@@ -492,81 +477,6 @@
                 </div>
             </div>
             <button class="action-button" data-execute="image-merge">Merge</button>
-            <div class="process-status-container">
-                <div class="glass-progress-bar-wrapper"><div class="glass-progress-bar-fill"></div></div>
-                <div class="process-meta-info">
-                    <span class="process-percent">Processing... 0%</span>
-                    <span class="estimated-time-counter">Estimated Time: ~00:00:00</span>
-                </div>
-            </div>
-        </div>
-
-        <div id="form-image-watermark" class="tool-action-form">
-            <button class="back-to-dashboard-btn">← Back to Dashboard</button>
-            <h3 class="form-title">Add Watermark</h3>
-            <div class="form-row">
-                <div class="form-group">
-                    <label>Source Image</label>
-                    <div class="glass-input-wrapper">
-                        <input type="text" id="image-watermark-input-path" placeholder="Select source image..." class="glass-input" readonly required>
-                        <button class="action-button browse-btn">Browse</button>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label>Watermark File (Image or Text)</label>
-                    <div class="glass-input-wrapper">
-                        <input type="text" id="image-watermark-overlay-path" placeholder="Select watermark image..." class="glass-input" readonly>
-                        <button class="action-button browse-btn">Browse</button>
-                    </div>
-                </div>
-            </div>
-            <div class="form-row">
-                <div class="form-group">
-                    <label>Output Destination</label>
-                    <div class="glass-input-wrapper">
-                        <input type="text" id="image-watermark-output-path" placeholder="Set save destination..." class="glass-input" readonly required>
-                        <button class="action-button save-as-btn" data-suffix="_watermarked" data-ext="png">Save As</button>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label>Text Watermark (if no image)</label>
-                    <div class="glass-input-wrapper">
-                        <input type="text" id="image-watermark-text" placeholder="Your Text" class="glass-input">
-                    </div>
-                </div>
-            </div>
-            <div class="form-row">
-                <div class="form-group">
-                    <label>Position</label>
-                    <div class="glass-dropdown-wrapper">
-                        <svg class="dropdown-icon" y="0" xmlns="http://www.w3.org/2000/svg" x="0" width="100" viewBox="0 0 100 100" height="100">
-                            <path stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M60.7,53.6,50,64.3m0,0L39.3,53.6M50,64.3V35.7m0,46.4A32.1,32.1,0,1,1,82.1,50,32.1,32.1,0,0,1,50,82.1Z"></path>
-                        </svg>
-                        <select class="glass-select" id="image-watermark-position">
-                            <option value="top-left">Top Left</option>
-                            <option value="top-right">Top Right</option>
-                            <option value="bottom-left">Bottom Left</option>
-                            <option value="bottom-right">Bottom Right</option>
-                            <option value="center">Center</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label>Opacity</label>
-                    <div class="glass-dropdown-wrapper">
-                        <svg class="dropdown-icon" y="0" xmlns="http://www.w3.org/2000/svg" x="0" width="100" viewBox="0 0 100 100" height="100">
-                            <path stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M60.7,53.6,50,64.3m0,0L39.3,53.6M50,64.3V35.7m0,46.4A32.1,32.1,0,1,1,82.1,50,32.1,32.1,0,0,1,50,82.1Z"></path>
-                        </svg>
-                        <select class="glass-select" id="image-watermark-opacity">
-                            <option value="0.2">20%</option>
-                            <option value="0.5">50%</option>
-                            <option value="0.8">80%</option>
-                            <option value="1.0">100%</option>
-                        </select>
-                    </div>
-                </div>
-            </div>
-            <button class="action-button" data-execute="image-watermark">Apply Watermark</button>
             <div class="process-status-container">
                 <div class="glass-progress-bar-wrapper"><div class="glass-progress-bar-fill"></div></div>
                 <div class="process-meta-info">
