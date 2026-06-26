@@ -201,7 +201,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        const imageCards = dashboard.querySelectorAll('.card');
+        const imageCards = dashboard.querySelectorAll('.tool-card');
         imageCards.forEach(card => {
             card.addEventListener('click', () => {
                 const actionType = card.getAttribute('data-action');
@@ -222,12 +222,13 @@ document.addEventListener('DOMContentLoaded', () => {
             backBtn.addEventListener('click', () => {
                 actionContainer.style.setProperty('display', 'none', 'important');
                 allForms.forEach(form => { form.style.display = 'none'; });
-                dashboard.style.display = 'grid';
+                dashboard.style.setProperty('display', 'grid', 'important');
             });
         });
 
         if (window.imageServiceInstance) {
-            window.imageServiceInstance.init();
+            window.imageServiceInstance.bindFilePickers();
+            window.imageServiceInstance.bindExecuteButtons();
         }
     }
 
