@@ -253,6 +253,15 @@ ipcMain.handle('sharp:cancel', async () => {
     return { cancelled: true };
 });
 
+ipcMain.handle('get-file-size', async (event, filePath) => {
+    try {
+        const stats = fs.statSync(filePath);
+        return stats.size;
+    } catch (error) {
+        return null;
+    }
+});
+
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit();
 });

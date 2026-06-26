@@ -38,12 +38,10 @@ class VideoService {
                 
                 if (filePath) {
                     inputField.value = filePath;
-                    
                     const currentForm = btn.closest('.tool-action-form');
                     if (currentForm) {
                         const saveBtn = currentForm.querySelector('.save-as-btn');
                         const outputField = currentForm.querySelector('.glass-input[id$="-output"]') || currentForm.querySelectorAll('.glass-input')[1];
-                        
                         if (outputField && saveBtn) {
                             const suffix = saveBtn.getAttribute('data-suffix') || '_processed';
                             const ext = saveBtn.getAttribute('data-ext') || 'mp4';
@@ -54,6 +52,7 @@ class VideoService {
                             }
                             outputField.value = `${baseName}${suffix}.${ext}`;
                         }
+                        this.updateEstimatedSize(currentForm);
                     }
                 }
             });
@@ -86,6 +85,16 @@ class VideoService {
 
                 if (filePath) {
                     outputField.value = filePath;
+                    this.updateEstimatedSize(currentForm);
+                }
+            });
+        });
+
+        document.querySelectorAll('#compress-tier').forEach(select => {
+            select.addEventListener('change', (e) => {
+                const form = e.target.closest('.tool-action-form');
+                if (form) {
+                    this.updateEstimatedSize(form);
                 }
             });
         });
@@ -328,6 +337,64 @@ class VideoService {
         }
     }
 
+    async updateEstimatedSize(form) {
+        const inputField = form.querySelector('#compress-input-path');
+        const tierSelect = form.querySelector('#compress-tier');
+        const displayElement = document.getElementById('estimated-size-display');
+        
+        if (!inputField || !inputField.value || !displayElement || !tierSelect) {
+            if (displayElement) displayElement.textContent = 'Select a file and compression level';
+            return;
+        }
+
+        try {
+            const filePath = inputField.value.trim();
+            const fileSize = await window.electronAPI.getFileSize(filePath);
+            
+            if (!fileSize) {
+                displayElement.textContent = 'Could not read file size';
+                return;
+            }
+
+            const mode = tierSelect.value;
+            let reductionPercent = 0;
+            
+            switch (mode) {
+                case 'suggestion':
+                    reductionPercent = 70;
+                    break;
+                case 'discord':
+                case 'whatsapp':
+                    reductionPercent = 75;
+                    break;
+                case 'half':
+                    reductionPercent = 80;
+                    break;
+                default:
+                    reductionPercent = 70;
+            }
+
+            const estimatedSize = fileSize * (1 - reductionPercent / 100);
+            const formattedSize = this.formatFileSize(estimatedSize);
+            const originalFormatted = this.formatFileSize(fileSize);
+            
+            displayElement.textContent = `~${formattedSize} (original: ${originalFormatted})`;
+            displayElement.style.color = '#00f0ff';
+        } catch (error) {
+            console.error('Error estimating size:', error);
+            displayElement.textContent = 'Error estimating size';
+            displayElement.style.color = '#ff4b4b';
+        }
+    }
+
+    formatFileSize(bytes) {
+        if (bytes === 0) return '0 Bytes';
+        const k = 1024;
+        const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+
     buildCommandArgs(action, form) {
         const input = form.querySelector(`[id*="-input"], [id$="-path"]`)?.value || form.querySelector(`input[type="text"]`)?.value;
         let output = form.querySelector(`[id*="-output"]`)?.value;
@@ -380,11 +447,20 @@ class VideoService {
                 if (end) cutArgs.push('-to', end);
                 cutArgs.push('-i', input, '-c', 'copy', output);
                 return cutArgs;
-            case 'compress':
+            case 'compress': {
                 const modeCompress = form.querySelector('#compress-tier').value;
-                if (modeCompress === "half") return ['-i', input, '-vf', 'scale=256:144', '-c:v', 'libx264', '-crf', '28', '-preset', 'fast', '-c:a', 'aac', '-b:a', '64k', output];
-                if (modeCompress === "whatsapp" || modeCompress === "discord") return ['-i', input, '-vf', 'scale=854:480', '-c:v', 'libx264', '-crf', '28', '-preset', 'fast', '-c:a', 'aac', '-b:a', '64k', output];
-                return ['-i', input, '-vf', 'scale=1280:720', '-c:v', 'libx264', '-crf', '28', '-preset', 'fast', '-c:a', 'aac', '-b:a', '64k', output];
+                let args = ['-i', input];
+                if (modeCompress === "half") {
+                    args.push('-vf', 'scale=256:144', '-c:v', 'libx264', '-crf', '28', '-preset', 'fast', '-c:a', 'aac', '-b:a', '64k');
+                } else if (modeCompress === "whatsapp") {
+                    args.push('-vf', 'scale=854:480', '-c:v', 'libx264', '-crf', '28', '-preset', 'fast', '-c:a', 'aac', '-b:a', '64k');
+                } else {
+                    args.push('-vf', 'scale=1280:720', '-c:v', 'libx264', '-crf', '28', '-preset', 'fast', '-c:a', 'aac', '-b:a', '64k');
+                }
+                args.push('-y', output);
+                this.updateEstimatedSize(form);
+                return args;
+            }
             case 'extract-audio':
                 const aBitrate = form.querySelector('#audio-bitrate-preset')?.value || '192k';
                 return ['-i', input, '-vn', '-c:a', targetExt === 'mp3' ? 'libmp3lame' : 'aac', '-b:a', aBitrate, output];
