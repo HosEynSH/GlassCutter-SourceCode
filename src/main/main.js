@@ -2,12 +2,14 @@ const { app, BrowserWindow, ipcMain, dialog } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const { spawn } = require('child_process');
+const sharp = require('sharp');
 
 const ffmpegPath = path.join(__dirname, '..', '..', 'bin', 'win32', 'ffmpeg.exe');
 const ffprobePath = path.join(__dirname, '..', '..', 'bin', 'win32', 'ffprobe.exe');
 
 let activeFFmpegProcess = null;
 let activeFFmpegReject = null;
+let isSharpCancelled = false;
 
 function createWindow() {
   const win = new BrowserWindow({
@@ -164,6 +166,91 @@ ipcMain.handle('ffprobe:execute', (event, filePath) => {
             }
         });
     });
+});
+
+ipcMain.handle('sharp:execute', async (event, { action, options }) => {
+    isSharpCancelled = false;
+    try {
+        if (isSharpCancelled) return { cancelled: true };
+        let pipeline = sharp(options.input);
+        console.log('Sharp action:', action, 'Options:', options);
+        switch (action) {
+            case 'image-convert':
+                pipeline = pipeline.toFormat(options.format, { quality: options.quality });
+                break;
+
+            case 'image-resize':
+                pipeline = pipeline.resize({
+                    width: options.width,
+                    height: options.height,
+                    fit: options.fit
+                });
+                break;
+
+            case 'image-compress':
+                if (options.input.toLowerCase().endsWith('.png')) {
+                    pipeline = pipeline.png({ quality: options.quality });
+                } else if (options.input.toLowerCase().endsWith('.webp')) {
+                    pipeline = pipeline.webp({ quality: options.quality });
+                } else {
+                    pipeline = pipeline.jpeg({ quality: options.quality });
+                }
+                break;
+
+            case 'image-rotate':
+                pipeline = pipeline.rotate(options.angle);
+                break;
+
+            case 'image-flip':
+                if (options.direction === 'horizontal' || options.direction === 'both') {
+                    pipeline = pipeline.flop();
+                }
+                if (options.direction === 'vertical' || options.direction === 'both') {
+                    pipeline = pipeline.flip();
+                }
+                break;
+
+            case 'image-filters':
+                pipeline = pipeline.modulate({
+                    brightness: options.brightness,
+                    saturation: options.saturation
+                });
+                if (options.contrast !== undefined && options.contrast !== 1) {
+                    pipeline = pipeline.linear(options.contrast, -(0.5 * options.contrast) + 0.5);
+                }
+                break;
+
+            case 'image-merge':
+                if (options.blendImage) {
+                    pipeline = pipeline.composite([{
+                        input: options.blendImage,
+                        gravity: 'centre'
+                    }]);
+                }
+                break;
+        }
+
+        if (isSharpCancelled) return { cancelled: true };
+
+        await pipeline.toFile(options.output);
+        
+        if (isSharpCancelled) {
+            if (fs.existsSync(options.output)) {
+                fs.unlinkSync(options.output);
+            }
+            return { cancelled: true };
+        }
+
+        return { success: true };
+
+    } catch (error) {
+        return { success: false, error: error.message };
+    }
+});
+
+ipcMain.handle('sharp:cancel', async () => {
+    isSharpCancelled = true;
+    return { cancelled: true };
 });
 
 app.on('window-all-closed', () => {
