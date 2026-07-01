@@ -1,11 +1,19 @@
-const { app, BrowserWindow, ipcMain, dialog } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog, Menu } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const { spawn } = require('child_process');
 const sharp = require('sharp');
 
-const ffmpegPath = path.join(__dirname, '..', '..', 'bin', 'win32', 'ffmpeg.exe');
-const ffprobePath = path.join(__dirname, '..', '..', 'bin', 'win32', 'ffprobe.exe');
+function getBinPath(filename) {
+    const isDev = !app.isPackaged;
+    const basePath = isDev 
+        ? path.join(__dirname, '..', '..', 'bin', 'win32')
+        : path.join(process.resourcesPath, 'bin', 'win32');
+    return path.join(basePath, filename);
+}
+
+const ffmpegPath = getBinPath('ffmpeg.exe');
+const ffprobePath = getBinPath('ffprobe.exe');
 
 let activeFFmpegProcess = null;
 let activeFFmpegReject = null;
@@ -23,6 +31,7 @@ function createWindow() {
     }
   });
   win.loadFile(path.join(__dirname, '../renderer/index.html'));
+   Menu.setApplicationMenu(null);
 }
 
 ipcMain.handle('read-view-file', async (event, tabName) => {
@@ -173,7 +182,6 @@ ipcMain.handle('sharp:execute', async (event, { action, options }) => {
     try {
         if (isSharpCancelled) return { cancelled: true };
         let pipeline = sharp(options.input);
-        console.log('Sharp action:', action, 'Options:', options);
         switch (action) {
             case 'image-convert':
                 pipeline = pipeline.toFormat(options.format, { quality: options.quality });
